@@ -28,7 +28,7 @@ from contextlib import contextmanager
 from decimal import Decimal, ROUND_HALF_UP
 
 import psycopg2
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/settlements", tags=["settlements"])
@@ -38,6 +38,7 @@ SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_PUBLISHABLE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
 RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "")
 RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "")
+RAZORPAY_WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET", "")
 
 PAISE = Decimal("0.01")
 
@@ -229,3 +230,43 @@ def verify_payment(body: VerifyRequest, authorization: str | None = Header(defau
                 raise HTTPException(404, "No matching settlement")
 
     return {"status": "paid", "settlement_id": str(row[0])}
+
+
+# ---------------------------------------------------------------------------
+# Webhook: Razorpay tells us directly when a payment succeeds
+# ---------------------------------------------------------------------------
+# A backup for /verify: if the payer closes the tab before the browser reports
+# back, Razorpay still calls this, so the settlement is never left "pending".
+# Razorpay signs the raw request body with the webhook secret (set in the
+# Razorpay dashboard). No login token here, since Razorpay is the caller.
+
+@router.post("/webhook")
+async def razorpay_webhook(request: Request, x_razorpay_signature: str | None = Header(default=None)):
+    if not RAZORPAY_WEBHOOK_SECRET:
+        raise HTTPException(500, "Server is missing RAZORPAY_WEBHOOK_SECRET")
+
+    raw = await request.body()
+    expected = hmac.new(RAZORPAY_WEBHOOK_SECRET.encode(), raw, hashlib.sha256).hexdigest()
+    if not x_razorpay_signature or not hmac.compare_digest(expected, x_razorpay_signature):
+        raise HTTPException(400, "Invalid webhook signature")
+
+    event = json.loads(raw)
+    if event.get("event") not in ("payment.captured", "order.paid"):
+        return {"status": "ignored"}
+
+    payment = event["payload"]["payment"]["entity"]
+    with db() as cur:
+        cur.execute(
+            """
+            update public.settlements
+            set status = 'paid', razorpay_payment_id = %s, paid_at = now()
+            where razorpay_order_id = %s and status <> 'paid'
+            returning id
+            """,
+            (payment["id"], payment["order_id"]),
+        )
+        row = cur.fetchone()
+
+    # Always answer 200 for a valid event, even if it matched nothing
+    # (already paid, or an order from somewhere else); otherwise Razorpay retries.
+    return {"status": "paid" if row else "no change"}
