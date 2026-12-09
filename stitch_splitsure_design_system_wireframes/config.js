@@ -3,13 +3,13 @@
   const host = window.location.hostname;
 
   const PROD = {
-    API_BASE: "https://YOUR-PROD-URL.onrender.com",
+    API_BASE: "https://splitsure-production.onrender.com",
     SUPABASE_URL: "TODO_PROD_SUPABASE_URL",
     SUPABASE_PUBLISHABLE_KEY: "TODO_PROD_PUBLISHABLE_KEY",
   };
 
   const DEV = {
-    API_BASE: "https://YOUR-DEV-URL.onrender.com",
+    API_BASE: "https://splitsure-development.onrender.com",
     SUPABASE_URL: "https://mrnjhposcweymrqelsix.supabase.co",
     SUPABASE_PUBLISHABLE_KEY: "sb_publishable_IKoVmjQEpPL7I7ukC9JgwA_DSJCkdAu",
   };
