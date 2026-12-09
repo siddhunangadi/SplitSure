@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account &amp; Logout — SplitSure</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0066cc',
+        'primary-focus': '#0071e3',
+        'primary-on-dark': '#2997ff',
+        'ink': '#1d1d1f',
+        'body': '#1d1d1f',
+        'body-on-dark': '#ffffff',
+        'body-muted': '#cccccc',
+        'ink-muted-80': '#333333',
+        'ink-muted-48': '#7a7a7a',
+        'divider-soft': '#f0f0f0',
+        'hairline': '#e0e0e0',
+        'canvas': '#ffffff',
+        'canvas-parchment': '#f5f5f7',
+        'surface-pearl': '#fafafc',
+        'surface-tile-1': '#272729',
+        'surface-tile-2': '#2a2a2c',
+        'surface-tile-3': '#252527',
+        'surface-black': '#000000',
+        'surface-chip-translucent': '#d2d2d7',
+        'on-primary': '#ffffff',
+        'on-dark': '#ffffff',
+        'success': '#1a7f37',
+        'success-bg': '#dafbe1',
+        'warning': '#9a6700',
+        'warning-bg': '#fff8c5',
+        'error': '#cf222e',
+        'error-bg': '#ffebe9',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '5px',
+        'sm': '8px',
+        'md': '11px',
+        'lg': '18px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'lead': ['"Inter"', 'sans-serif'],
+        'tagline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'dense': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'fine': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+        'nav': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['56px', { lineHeight: '1.07', letterSpacing: '-0.28px', fontWeight: '600' }],
+        'hero-display-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'display-lg': ['40px', { lineHeight: '1.1', letterSpacing: '0', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'display-md': ['34px', { lineHeight: '1.47', letterSpacing: '-0.374px', fontWeight: '600' }],
+        'display-md-mobile': ['26px', { lineHeight: '1.25', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'lead': ['28px', { lineHeight: '1.14', letterSpacing: '0.196px', fontWeight: '400' }],
+        'lead-airy': ['24px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '300' }],
+        'tagline': ['21px', { lineHeight: '1.19', letterSpacing: '0.231px', fontWeight: '600' }],
+        'body-strong': ['17px', { lineHeight: '1.24', letterSpacing: '-0.374px', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.47', letterSpacing: '-0.374px', fontWeight: '400' }],
+        'dense-link': ['17px', { lineHeight: '2.41', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['14px', { lineHeight: '1.43', letterSpacing: '-0.224px', fontWeight: '400' }],
+        'caption-strong': ['14px', { lineHeight: '1.29', letterSpacing: '-0.224px', fontWeight: '600' }],
+        'button-large': ['18px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '300' }],
+        'button-utility': ['14px', { lineHeight: '1.29', letterSpacing: '-0.224px', fontWeight: '400' }],
+        'fine-print': ['12px', { lineHeight: '1.0', letterSpacing: '-0.12px', fontWeight: '400' }],
+        'micro-legal': ['12px', { lineHeight: '1.3', letterSpacing: '-0.08px', fontWeight: '400' }],
+        'nav-link': ['12px', { lineHeight: '1.0', letterSpacing: '-0.12px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="w-full bg-canvas border-b border-hairline h-16 sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto h-full px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-lg">
+          <a href="../groups-dashboard/GroupsDashboard.html" class="inline-flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlo9tv9esu3ZYn361akd18N3ESAhwYyQOKNVPoMPAc-vdNV3Dgtt6_5LshHPpFsaCrPc-dR-3ZlEcBRpOvPxpMeWTwJoxLvXty8-NMH-1Fef8bj2wKePPR3gPmK90RYcckE3y54cbeY6F3ippLAjY82x8MEyLZnVCKc56AXx2pQDez31ntS9z1wlvyXExn5Q5YMJUsjkKvQQONT6R-tdspIL9GgJ6iSpQ4HI4D8lYR0XZTWA4B5KecTQ67TR7JuATpHeWQEP5q_NCD4Q" alt="SplitSure" class="h-8 w-auto object-contain mix-blend-multiply">
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xxs bg-canvas-parchment p-xxs rounded-pill border border-hairline">
+            <a href="../groups-dashboard/GroupsDashboard.html" data-design-text-token="caption" class="h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption inline-flex items-center">Groups</a>
+            <a href="../settlements/Settlements.html" data-design-text-token="caption" class="h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption inline-flex items-center">Settlements</a>
+            <a href="AccountLogout.html" data-design-text-token="caption-strong" class="h-8 px-md rounded-pill bg-canvas text-ink font-caption text-caption-strong inline-flex items-center border border-hairline">Account</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <a href="../login/Login.html" class="h-9 inline-flex items-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill pl-xs pr-md hover:border-primary transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-fine text-fine-print">A</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-ink hidden sm:inline">Log out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-canvas-parchment">
+      <div class="max-w-[1200px] mx-auto px-lg pt-lg pb-xxl flex flex-col gap-lg">
+
+        <!-- Unified Profile & Lifetime Summary Hero -->
+        <section class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span id="hero-initials" data-design-text-token="tagline" class="font-tagline text-tagline text-on-primary">AS</span>
+              </div>
+              <div class="flex flex-col gap-xxs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <h1 id="hero-name" data-design-text-token="display-md" class="font-display text-display-md text-ink leading-tight">Asha Sharma</h1>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xxs bg-success-bg text-success rounded-pill px-sm py-xxs">
+                    <span class="material-symbols-outlined text-fine-print" aria-hidden="true">verified_user</span>
+                    <span data-design-text-token="fine-print" class="font-fine text-fine-print">Verified Member</span>
+                  </span>
+                </div>
+                <p id="hero-meta" data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">asha.sharma@splitsure.in · +91 98204 88121 · Member since Jan 2025</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm shrink-0">
+              <button type="button" id="open-edit-profile-btn" class="h-10 inline-flex items-center justify-center gap-xs bg-surface-pearl text-ink border border-hairline rounded-pill px-md font-caption text-caption-strong hover:border-primary transition-colors duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-caption text-ink" aria-hidden="true">edit</span>
+                <span>Edit Profile</span>
+              </button>
+              <a href="../login/Login.html" data-component-id="button-logout-pill" data-component-type="button" data-component-variant="primary" class="h-10 inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
+                <span class="material-symbols-outlined text-caption text-on-primary" aria-hidden="true">logout</span>
+                <span>Log Out</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-md border-t border-divider-soft grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <div class="bg-canvas-parchment border border-hairline rounded-md px-md py-sm flex items-center justify-between">
+              <div>
+                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Total Settled</p>
+                <p data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums mt-xxs">₹48,920</p>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-canvas border border-hairline inline-flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-body" aria-hidden="true">payments</span>
+              </span>
+            </div>
+
+            <div class="bg-canvas-parchment border border-hairline rounded-md px-md py-sm flex items-center justify-between">
+              <div>
+                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Active Groups</p>
+                <p data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums mt-xxs">3</p>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-canvas border border-hairline inline-flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-body" aria-hidden="true">groups</span>
+              </span>
+            </div>
+
+            <div class="bg-canvas-parchment border border-hairline rounded-md px-md py-sm flex items-center justify-between">
+              <div>
+                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Net Balance</p>
+                <p data-design-text-token="tagline" class="font-tagline text-tagline text-success tabular-nums mt-xxs">+₹2,850</p>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-success-bg inline-flex items-center justify-center text-success">
+                <span class="material-symbols-outlined text-body" aria-hidden="true">trending_up</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2-Column Everyday Account Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- Left 7 Columns: Where You Get Paid -->
+          <section class="lg:col-span-7 bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Where You Get Paid</h2>
+                <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Friends&#39; Razorpay payments go straight to your primary UPI.</p>
+              </div>
+              <button type="button" id="open-add-upi-btn" class="h-9 inline-flex items-center justify-center gap-xs bg-surface-pearl text-primary border border-hairline rounded-pill px-md font-caption text-caption-strong hover:border-primary transition-colors duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-caption text-primary" aria-hidden="true">add</span>
+                <span>Add UPI</span>
+              </button>
+            </div>
+
+            <div id="upi-list" class="flex flex-col gap-sm">
+              <div data-upi-row="asha@okicici" class="bg-canvas-parchment border border-hairline rounded-md p-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="w-10 h-10 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body" aria-hidden="true">account_balance_wallet</span>
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink">asha@okicici</p>
+                      <span data-primary-badge class="inline-flex items-center bg-success-bg text-success rounded-pill px-sm py-xxs font-fine text-fine-print">Primary</span>
+                    </div>
+                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Google Pay</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <button type="button" data-make-primary="asha@okicici" class="hidden h-8 px-md rounded-pill bg-canvas border border-hairline text-ink font-caption text-caption-strong hover:border-primary transition-colors duration-state-change">Use this</button>
+                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80 px-xs">Active</span>
+                </div>
+              </div>
+
+              <div data-upi-row="asha.sharma@ybl" class="bg-canvas border border-hairline rounded-md p-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="w-10 h-10 rounded-full bg-canvas-parchment border border-hairline text-ink inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body" aria-hidden="true">account_balance</span>
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink">asha.sharma@ybl</p>
+                      <span data-primary-badge class="hidden inline-flex items-center bg-success-bg text-success rounded-pill px-sm py-xxs font-fine text-fine-print">Primary</span>
+                    </div>
+                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">PhonePe</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <button type="button" data-make-primary="asha.sharma@ybl" class="h-8 px-md rounded-pill bg-canvas-parchment border border-hairline text-ink font-caption text-caption-strong hover:border-primary transition-colors duration-state-change active:scale-95">Use this</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right 5 Columns: Notifications -->
+          <section class="lg:col-span-5 bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Notifications</h2>
+                <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Simple updates for your splits.</p>
+              </div>
+              <span id="pref-save-status" data-design-text-token="fine-print" class="inline-flex items-center gap-xxs bg-canvas-parchment border border-hairline text-ink-muted-80 rounded-pill px-sm py-xxs font-fine text-fine-print">Saved</span>
+            </div>
+
+            <div class="divide-y divide-divider-soft">
+              <div class="py-md flex items-center justify-between gap-md">
+                <div>
+                  <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink">Payment reminders</p>
+                  <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Remind friends when a split is ready</p>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Payment reminders" data-pref-toggle="reminders" class="w-12 h-7 rounded-pill bg-primary p-xxs flex items-center justify-end transition-colors duration-state-change shrink-0">
+                  <span class="w-5 h-5 rounded-full bg-canvas"></span>
+                </button>
+              </div>
+
+              <div class="pt-md flex items-center justify-between gap-md">
+                <div>
+                  <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink">Payment alerts</p>
+                  <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Let me know when someone pays me</p>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Payment alerts" data-pref-toggle="alerts" class="w-12 h-7 rounded-pill bg-primary p-xxs flex items-center justify-end transition-colors duration-state-change shrink-0">
+                  <span class="w-5 h-5 rounded-full bg-canvas"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="hidden fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title">
+      <div class="w-full max-w-[460px] bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h3 id="edit-profile-title" data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Edit Profile</h3>
+          <button type="button" id="close-edit-profile-btn" aria-label="Close" class="w-8 h-8 rounded-full bg-canvas-parchment border border-hairline inline-flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-caption" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="edit-profile-form" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xxs">
+            <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Full Name</span>
+            <input id="input-name" type="text" value="Asha Sharma" required class="h-11 px-md rounded-pill bg-canvas-parchment border border-hairline font-body text-body text-ink focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xxs">
+            <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Email Address</span>
+            <input id="input-email" type="email" value="asha.sharma@splitsure.in" required class="h-11 px-md rounded-pill bg-canvas-parchment border border-hairline font-body text-body text-ink focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xxs">
+            <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Phone Number</span>
+            <input id="input-phone" type="tel" value="+91 98204 88121" required class="h-11 px-md rounded-pill bg-canvas-parchment border border-hairline font-body text-body text-ink focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="flex items-center justify-end gap-sm pt-xs">
+            <button type="button" id="cancel-edit-profile-btn" class="h-10 px-lg rounded-pill bg-surface-pearl border border-hairline text-ink font-caption text-caption-strong">Cancel</button>
+            <button type="submit" class="h-10 px-lg rounded-pill bg-primary text-on-primary font-caption text-caption-strong active:scale-95 transition-transform duration-state-change">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add UPI Modal -->
+    <div id="add-upi-modal" class="hidden fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="add-upi-title">
+      <div class="w-full max-w-[440px] bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h3 id="add-upi-title" data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Link New UPI ID</h3>
+          <button type="button" id="close-add-upi-btn" aria-label="Close" class="w-8 h-8 rounded-full bg-canvas-parchment border border-hairline inline-flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-caption" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="add-upi-form" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xxs">
+            <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">UPI ID</span>
+            <input id="input-upi-id" type="text" placeholder="name@bank" required class="h-11 px-md rounded-pill bg-canvas-parchment border border-hairline font-body text-body text-ink placeholder:text-ink-muted-48 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xxs">
+            <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Bank / App Label</span>
+            <input id="input-upi-label" type="text" placeholder="e.g. Paytm · Axis Bank" required class="h-11 px-md rounded-pill bg-canvas-parchment border border-hairline font-body text-body text-ink placeholder:text-ink-muted-48 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="flex items-center justify-end gap-sm pt-xs">
+            <button type="button" id="cancel-add-upi-btn" class="h-10 px-lg rounded-pill bg-surface-pearl border border-hairline text-ink font-caption text-caption-strong">Cancel</button>
+            <button type="submit" class="h-10 px-lg rounded-pill bg-primary text-on-primary font-caption text-caption-strong active:scale-95 transition-transform duration-state-change">Verify &amp; Link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. Toggle switches
+      const saveStatus = document.getElementById('pref-save-status');
+      document.querySelectorAll('[data-pref-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOn = btn.getAttribute('aria-checked') === 'true';
+          const next = !isOn;
+          btn.setAttribute('aria-checked', String(next));
+          if (next) {
+            btn.classList.remove('bg-surface-chip-translucent', 'justify-start');
+            btn.classList.add('bg-primary', 'justify-end');
+          } else {
+            btn.classList.remove('bg-primary', 'justify-end');
+            btn.classList.add('bg-surface-chip-translucent', 'justify-start');
+          }
+          if (saveStatus) {
+            saveStatus.textContent = 'Saved just now';
+          }
+        });
+      });
+
+      // 2. Primary UPI switcher
+      function wireUpiButtons() {
+        document.querySelectorAll('[data-make-primary]').forEach((btn) => {
+          btn.onclick = () => {
+            const targetId = btn.getAttribute('data-make-primary');
+            document.querySelectorAll('[data-upi-row]').forEach((row) => {
+              const id = row.getAttribute('data-upi-row');
+              const badge = row.querySelector('[data-primary-badge]');
+              const setBtn = row.querySelector('[data-make-primary]');
+              if (id === targetId) {
+                row.classList.remove('bg-canvas');
+                row.classList.add('bg-canvas-parchment');
+                if (badge) badge.classList.remove('hidden');
+                if (setBtn) setBtn.classList.add('hidden');
+              } else {
+                row.classList.remove('bg-canvas-parchment');
+                row.classList.add('bg-canvas');
+                if (badge) badge.classList.add('hidden');
+                if (setBtn) setBtn.classList.remove('hidden');
+              }
+            });
+          };
+        });
+      }
+      wireUpiButtons();
+
+      // 3. Edit Profile modal
+      const editModal = document.getElementById('edit-profile-modal');
+      const openEditBtn = document.getElementById('open-edit-profile-btn');
+      const closeEditBtn = document.getElementById('close-edit-profile-btn');
+      const cancelEditBtn = document.getElementById('cancel-edit-profile-btn');
+      const editForm = document.getElementById('edit-profile-form');
+
+      function toggleEditModal(show) {
+        if (editModal) editModal.classList.toggle('hidden', !show);
+      }
+      if (openEditBtn) openEditBtn.addEventListener('click', () => toggleEditModal(true));
+      if (closeEditBtn) closeEditBtn.addEventListener('click', () => toggleEditModal(false));
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', () => toggleEditModal(false));
+      if (editForm) {
+        editForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('input-name').value.trim();
+          const email = document.getElementById('input-email').value.trim();
+          const phone = document.getElementById('input-phone').value.trim();
+          if (name) {
+            document.getElementById('hero-name').textContent = name;
+            const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+            document.getElementById('hero-initials').textContent = initials || 'AS';
+          }
+          document.getElementById('hero-meta').textContent = `${email} · ${phone} · Member since Jan 2025`;
+          toggleEditModal(false);
+        });
+      }
+
+      // 6. Add UPI modal
+      const upiModal = document.getElementById('add-upi-modal');
+      const openUpiBtn = document.getElementById('open-add-upi-btn');
+      const closeUpiBtn = document.getElementById('close-add-upi-btn');
+      const cancelUpiBtn = document.getElementById('cancel-add-upi-btn');
+      const upiForm = document.getElementById('add-upi-form');
+
+      function toggleUpiModal(show) {
+        if (upiModal) upiModal.classList.toggle('hidden', !show);
+      }
+      if (openUpiBtn) openUpiBtn.addEventListener('click', () => toggleUpiModal(true));
+      if (closeUpiBtn) closeUpiBtn.addEventListener('click', () => toggleUpiModal(false));
+      if (cancelUpiBtn) cancelUpiBtn.addEventListener('click', () => toggleUpiModal(false));
+      if (upiForm) {
+        upiForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const upiId = document.getElementById('input-upi-id').value.trim();
+          const label = document.getElementById('input-upi-label').value.trim();
+          if (!upiId) return;
+          const list = document.getElementById('upi-list');
+          const row = document.createElement('div');
+          row.setAttribute('data-upi-row', upiId);
+          row.className = 'bg-canvas border border-hairline rounded-md p-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm';
+          row.innerHTML = `
+            <div class="flex items-center gap-sm">
+              <span class="w-10 h-10 rounded-full bg-canvas-parchment border border-hairline text-ink inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body" aria-hidden="true">account_balance</span>
+              </span>
+              <div>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <p class="font-body text-body-strong text-ink">${upiId}</p>
+                  <span data-primary-badge class="hidden inline-flex items-center bg-success-bg text-success rounded-pill px-sm py-xxs font-fine text-fine-print">Primary</span>
+                </div>
+                <p class="font-caption text-caption text-ink-muted-80">${label || 'Verified UPI'}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" data-make-primary="${upiId}" class="h-8 px-md rounded-pill bg-canvas-parchment border border-hairline text-ink font-caption text-caption-strong hover:border-primary transition-colors duration-state-change active:scale-95">Set Primary</button>
+            </div>
+          `;
+          list.appendChild(row);
+          wireUpiButtons();
+          upiForm.reset();
+          toggleUpiModal(false);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

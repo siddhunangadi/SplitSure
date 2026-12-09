@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — SplitSure</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0066cc',
+        'primary-focus': '#0071e3',
+        'primary-on-dark': '#2997ff',
+        'ink': '#1d1d1f',
+        'body': '#1d1d1f',
+        'body-on-dark': '#ffffff',
+        'body-muted': '#cccccc',
+        'ink-muted-80': '#333333',
+        'ink-muted-48': '#7a7a7a',
+        'divider-soft': '#f0f0f0',
+        'hairline': '#e0e0e0',
+        'canvas': '#ffffff',
+        'canvas-parchment': '#f5f5f7',
+        'surface-pearl': '#fafafc',
+        'surface-tile-1': '#272729',
+        'surface-tile-2': '#2a2a2c',
+        'surface-tile-3': '#252527',
+        'surface-black': '#000000',
+        'surface-chip-translucent': '#d2d2d7',
+        'on-primary': '#ffffff',
+        'on-dark': '#ffffff',
+        'success': '#1a7f37',
+        'success-bg': '#dafbe1',
+        'warning': '#9a6700',
+        'warning-bg': '#fff8c5',
+        'error': '#cf222e',
+        'error-bg': '#ffebe9',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '5px',
+        'sm': '8px',
+        'md': '11px',
+        'lg': '18px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'lead': ['"Inter"', 'sans-serif'],
+        'tagline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'dense': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'fine': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+        'nav': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['56px', { lineHeight: '1.07', letterSpacing: '-0.28px', fontWeight: '600' }],
+        'hero-display-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'display-lg': ['40px', { lineHeight: '1.1', letterSpacing: '0', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'display-md': ['34px', { lineHeight: '1.47', letterSpacing: '-0.374px', fontWeight: '600' }],
+        'display-md-mobile': ['26px', { lineHeight: '1.25', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'lead': ['28px', { lineHeight: '1.14', letterSpacing: '0.196px', fontWeight: '400' }],
+        'lead-airy': ['24px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '300' }],
+        'tagline': ['21px', { lineHeight: '1.19', letterSpacing: '0.231px', fontWeight: '600' }],
+        'body-strong': ['17px', { lineHeight: '1.24', letterSpacing: '-0.374px', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.47', letterSpacing: '-0.374px', fontWeight: '400' }],
+        'dense-link': ['17px', { lineHeight: '2.41', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['14px', { lineHeight: '1.43', letterSpacing: '-0.224px', fontWeight: '400' }],
+        'caption-strong': ['14px', { lineHeight: '1.29', letterSpacing: '-0.224px', fontWeight: '600' }],
+        'button-large': ['18px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '300' }],
+        'button-utility': ['14px', { lineHeight: '1.29', letterSpacing: '-0.224px', fontWeight: '400' }],
+        'fine-print': ['12px', { lineHeight: '1.0', letterSpacing: '-0.12px', fontWeight: '400' }],
+        'micro-legal': ['12px', { lineHeight: '1.3', letterSpacing: '-0.08px', fontWeight: '400' }],
+        'nav-link': ['12px', { lineHeight: '1.0', letterSpacing: '-0.12px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-parchment text-ink font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between px-md py-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="w-full flex items-center justify-center">
+      <a href="LoginMobile.html" class="inline-flex items-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlo9tv9esu3ZYn361akd18N3ESAhwYyQOKNVPoMPAc-vdNV3Dgtt6_5LshHPpFsaCrPc-dR-3ZlEcBRpOvPxpMeWTwJoxLvXty8-NMH-1Fef8bj2wKePPR3gPmK90RYcckE3y54cbeY6F3ippLAjY82x8MEyLZnVCKc56AXx2pQDez31ntS9z1wlvyXExn5Q5YMJUsjkKvQQONT6R-tdspIL9GgJ6iSpQ4HI4D8lYR0XZTWA4B5KecTQ67TR7JuATpHeWQEP5q_NCD4Q" alt="SplitSure" class="h-8 w-auto object-contain mix-blend-multiply">
+      </a>
+    </header>
+
+    <main class="w-full my-auto py-md">
+      <div class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
+        <!-- Curved Pill Tabs -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-xxs bg-canvas-parchment p-xxs rounded-pill border border-hairline">
+          <button id="tab-signup" type="button" role="tab" aria-selected="true" onclick="switchAuthTab(&#39;signup&#39;)" class="h-9 rounded-pill bg-canvas text-ink border border-hairline font-caption text-caption-strong transition-colors duration-state-change">
+            Sign Up
+          </button>
+          <button id="tab-signin" type="button" role="tab" aria-selected="false" onclick="switchAuthTab(&#39;signin&#39;)" class="h-9 rounded-pill bg-transparent text-ink-muted-80 border border-transparent font-caption text-caption transition-colors duration-state-change hover:text-ink">
+            Sign In
+          </button>
+        </div>
+
+        <!-- Sign Up Panel -->
+        <div id="panel-signup" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xxs text-center">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile text-ink">Create your account</h1>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">
+              Join SplitSure in seconds.
+            </p>
+          </div>
+
+          <form action="../groups-dashboard-mobile/GroupsDashboardMobile.html" class="flex flex-col gap-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xxs">
+              <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink pl-xs">Full name</span>
+              <input type="text" placeholder="Asha Sharma" autocomplete="name" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
+            </label>
+
+            <label data-component-id="input-field-email" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-xxs">
+              <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink pl-xs">Email</span>
+              <input type="email" placeholder="asha@example.com" autocomplete="email" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
+            </label>
+
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xxs">
+              <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink pl-xs">Password</span>
+              <div class="relative flex items-center">
+                <input id="signup-password" type="password" placeholder="Create a password" autocomplete="new-password" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg pr-xxl placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
+                <button type="button" aria-label="Toggle password visibility" onclick="const p=document.getElementById(&#39;signup-password&#39;); p.type = p.type === &#39;password&#39; ? &#39;text&#39; : &#39;password&#39;;" class="absolute right-md text-ink-muted-80 hover:text-ink p-xxs">
+                  <span class="material-symbols-outlined text-caption" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="h-11 w-full inline-flex items-center justify-center bg-primary text-on-primary rounded-pill px-lg mt-xs font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+              Create Account
+            </button>
+          </form>
+
+          <div class="relative flex items-center">
+            <div class="flex-1 border-t border-hairline"></div>
+            <span data-design-text-token="fine-print" class="px-sm font-fine text-fine-print text-ink-muted-80">or</span>
+            <div class="flex-1 border-t border-hairline"></div>
+          </div>
+
+          <button data-component-id="button-outline" data-component-type="button" data-component-variant="outline" type="button" onclick="window.location.href=&#39;../groups-dashboard-mobile/GroupsDashboardMobile.html&#39;" class="h-11 w-full inline-flex items-center justify-center gap-xs bg-canvas text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:bg-canvas-parchment transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"></path>
+            </svg>
+            Continue with Google
+          </button>
+        </div>
+
+        <!-- Sign In Panel -->
+        <div id="panel-signin" class="hidden flex-col gap-md">
+          <div class="flex flex-col gap-xxs text-center">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile text-ink">Welcome back</h2>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">
+              Sign in to your account.
+            </p>
+          </div>
+
+          <form action="../groups-dashboard-mobile/GroupsDashboardMobile.html" class="flex flex-col gap-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-xxs">
+              <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink pl-xs">Email</span>
+              <input type="email" placeholder="asha@example.com" autocomplete="email" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
+            </label>
+
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xxs">
+              <div class="flex items-center justify-between px-xs">
+                <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Password</span>
+                <a href="#forgot" data-design-text-token="fine-print" class="font-fine text-fine-print text-primary hover:underline">Forgot?</a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="password-input" type="password" placeholder="Enter your password" autocomplete="current-password" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg pr-xxl placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
+                <button type="button" aria-label="Toggle password visibility" onclick="const p=document.getElementById(&#39;password-input&#39;); p.type = p.type === &#39;password&#39; ? &#39;text&#39; : &#39;password&#39;;" class="absolute right-md text-ink-muted-80 hover:text-ink p-xxs">
+                  <span class="material-symbols-outlined text-caption" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="h-11 w-full inline-flex items-center justify-center bg-primary text-on-primary rounded-pill px-lg mt-xs font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+              Sign In
+            </button>
+          </form>
+
+          <div class="relative flex items-center">
+            <div class="flex-1 border-t border-hairline"></div>
+            <span data-design-text-token="fine-print" class="px-sm font-fine text-fine-print text-ink-muted-80">or</span>
+            <div class="flex-1 border-t border-hairline"></div>
+          </div>
+
+          <button data-component-id="button-outline" data-component-type="button" data-component-variant="outline" type="button" onclick="window.location.href=&#39;../groups-dashboard-mobile/GroupsDashboardMobile.html&#39;" class="h-11 w-full inline-flex items-center justify-center gap-xs bg-canvas text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:bg-canvas-parchment transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"></path>
+            </svg>
+            Continue with Google
+          </button>
+        </div>
+
+        <!-- QR Code Join Card -->
+        <div class="pt-md border-t border-divider-soft">
+          <button type="button" onclick="window.location.href=&#39;../groups-dashboard-mobile/GroupsDashboardMobile.html&#39;" class="w-full flex items-center gap-md bg-canvas-parchment border border-hairline rounded-lg p-sm text-left hover:bg-divider-soft transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+            <div class="relative w-14 h-14 shrink-0 bg-canvas border border-hairline rounded-md p-xs flex items-center justify-center">
+              <svg viewBox="0 0 29 29" class="w-full h-full text-ink" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="0" y="0" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
+                <rect x="2" y="2" width="3" height="3" rx="0.6" fill="currentColor"></rect>
+                <rect x="22" y="0" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
+                <rect x="24" y="2" width="3" height="3" rx="0.6" fill="currentColor"></rect>
+                <rect x="0" y="22" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
+                <rect x="2" y="24" width="3" height="3" rx="0.6" fill="currentColor"></rect>
+                <rect x="9" y="1" width="2" height="2" fill="currentColor"></rect>
+                <rect x="13" y="1" width="2" height="2" fill="currentColor"></rect>
+                <rect x="17" y="1" width="2" height="2" fill="currentColor"></rect>
+                <rect x="9" y="5" width="2" height="2" fill="currentColor"></rect>
+                <rect x="15" y="5" width="4" height="2" fill="currentColor"></rect>
+                <rect x="1" y="9" width="2" height="2" fill="currentColor"></rect>
+                <rect x="5" y="9" width="2" height="4" fill="currentColor"></rect>
+                <rect x="9" y="9" width="3" height="2" fill="currentColor"></rect>
+                <rect x="17" y="9" width="3" height="2" fill="currentColor"></rect>
+                <rect x="23" y="9" width="2" height="2" fill="currentColor"></rect>
+                <rect x="27" y="9" width="2" height="4" fill="currentColor"></rect>
+                <rect x="1" y="13" width="2" height="4" fill="currentColor"></rect>
+                <rect x="9" y="13" width="2" height="3" fill="currentColor"></rect>
+                <rect x="19" y="13" width="2" height="2" fill="currentColor"></rect>
+                <rect x="23" y="13" width="2" height="4" fill="currentColor"></rect>
+                <rect x="5" y="17" width="2" height="2" fill="currentColor"></rect>
+                <rect x="9" y="17" width="4" height="2" fill="currentColor"></rect>
+                <rect x="15" y="17" width="2" height="2" fill="currentColor"></rect>
+                <rect x="27" y="17" width="2" height="2" fill="currentColor"></rect>
+                <rect x="9" y="21" width="2" height="2" fill="currentColor"></rect>
+                <rect x="13" y="21" width="3" height="2" fill="currentColor"></rect>
+                <rect x="19" y="21" width="2" height="2" fill="currentColor"></rect>
+                <rect x="23" y="21" width="4" height="2" fill="currentColor"></rect>
+                <rect x="9" y="25" width="4" height="2" fill="currentColor"></rect>
+                <rect x="15" y="25" width="2" height="4" fill="currentColor"></rect>
+                <rect x="19" y="25" width="3" height="2" fill="currentColor"></rect>
+                <rect x="25" y="25" width="4" height="4" fill="currentColor"></rect>
+              </svg>
+              <span class="absolute w-4 h-4 rounded-pill bg-primary text-on-primary inline-flex items-center justify-center border border-canvas">
+                <span class="material-symbols-outlined text-[10px] text-on-primary" aria-hidden="true">receipt_long</span>
+              </span>
+            </div>
+
+            <div class="flex-1 flex flex-col gap-xxs">
+              <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Join group with barcode</span>
+              <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Scan with your phone camera</span>
+            </div>
+
+            <span class="material-symbols-outlined text-body text-ink-muted-80" aria-hidden="true">qr_code_scanner</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="w-full flex items-center justify-center gap-md text-ink-muted-80 pt-sm">
+      <span data-design-text-token="fine-print" class="font-fine text-fine-print">© 2026 SplitSure</span>
+      <a href="#terms" data-design-text-token="fine-print" class="font-fine text-fine-print hover:text-ink">Terms</a>
+      <a href="#privacy" data-design-text-token="fine-print" class="font-fine text-fine-print hover:text-ink">Privacy</a>
+    </footer>
+
+  </div>
+
+  <script>
+    function switchAuthTab(mode) {
+      const isSignup = mode === 'signup';
+      const tabSignup = document.getElementById('tab-signup');
+      const tabSignin = document.getElementById('tab-signin');
+      const panelSignup = document.getElementById('panel-signup');
+      const panelSignin = document.getElementById('panel-signin');
+
+      tabSignup.setAttribute('aria-selected', isSignup ? 'true' : 'false');
+      tabSignin.setAttribute('aria-selected', isSignup ? 'false' : 'true');
+
+      if (isSignup) {
+        tabSignup.className = 'h-9 rounded-pill bg-canvas text-ink border border-hairline font-caption text-caption-strong transition-colors duration-state-change';
+        tabSignin.className = 'h-9 rounded-pill bg-transparent text-ink-muted-80 border border-transparent font-caption text-caption transition-colors duration-state-change hover:text-ink';
+        panelSignup.classList.remove('hidden');
+        panelSignup.classList.add('flex');
+        panelSignin.classList.add('hidden');
+        panelSignin.classList.remove('flex');
+      } else {
+        tabSignin.className = 'h-9 rounded-pill bg-canvas text-ink border border-hairline font-caption text-caption-strong transition-colors duration-state-change';
+        tabSignup.className = 'h-9 rounded-pill bg-transparent text-ink-muted-80 border border-transparent font-caption text-caption transition-colors duration-state-change hover:text-ink';
+        panelSignin.classList.remove('hidden');
+        panelSignin.classList.add('flex');
+        panelSignup.classList.add('hidden');
+        panelSignup.classList.remove('flex');
+      }
+    }
+  </script>
+
+
+</body></html>

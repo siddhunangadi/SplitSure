@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goa Trip — Group Ledger — SplitSure</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0066cc',
+        'primary-focus': '#0071e3',
+        'primary-on-dark': '#2997ff',
+        'ink': '#1d1d1f',
+        'body': '#1d1d1f',
+        'body-on-dark': '#ffffff',
+        'body-muted': '#cccccc',
+        'ink-muted-80': '#333333',
+        'ink-muted-48': '#7a7a7a',
+        'divider-soft': '#f0f0f0',
+        'hairline': '#e0e0e0',
+        'canvas': '#ffffff',
+        'canvas-parchment': '#f5f5f7',
+        'surface-pearl': '#fafafc',
+        'surface-tile-1': '#272729',
+        'surface-tile-2': '#2a2a2c',
+        'surface-tile-3': '#252527',
+        'surface-black': '#000000',
+        'surface-chip-translucent': '#d2d2d7',
+        'on-primary': '#ffffff',
+        'on-dark': '#ffffff',
+        'success': '#1a7f37',
+        'success-bg': '#dafbe1',
+        'warning': '#9a6700',
+        'warning-bg': '#fff8c5',
+        'error': '#cf222e',
+        'error-bg': '#ffebe9',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '5px',
+        'sm': '8px',
+        'md': '11px',
+        'lg': '18px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'lead': ['"Inter"', 'sans-serif'],
+        'tagline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'dense': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'fine': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+        'nav': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['56px', { lineHeight: '1.07', letterSpacing: '-0.28px', fontWeight: '600' }],
+        'hero-display-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'display-lg': ['40px', { lineHeight: '1.1', letterSpacing: '0', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'display-md': ['34px', { lineHeight: '1.47', letterSpacing: '-0.374px', fontWeight: '600' }],
+        'display-md-mobile': ['26px', { lineHeight: '1.25', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'lead': ['28px', { lineHeight: '1.14', letterSpacing: '0.196px', fontWeight: '400' }],
+        'lead-airy': ['24px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '300' }],
+        'tagline': ['21px', { lineHeight: '1.19', letterSpacing: '0.231px', fontWeight: '600' }],
+        'body-strong': ['17px', { lineHeight: '1.24', letterSpacing: '-0.374px', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.47', letterSpacing: '-0.374px', fontWeight: '400' }],
+        'dense-link': ['17px', { lineHeight: '2.41', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['14px', { lineHeight: '1.43', letterSpacing: '-0.224px', fontWeight: '400' }],
+        'caption-strong': ['14px', { lineHeight: '1.29', letterSpacing: '-0.224px', fontWeight: '600' }],
+        'button-large': ['18px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '300' }],
+        'button-utility': ['14px', { lineHeight: '1.29', letterSpacing: '-0.224px', fontWeight: '400' }],
+        'fine-print': ['12px', { lineHeight: '1.0', letterSpacing: '-0.12px', fontWeight: '400' }],
+        'micro-legal': ['12px', { lineHeight: '1.3', letterSpacing: '-0.08px', fontWeight: '400' }],
+        'nav-link': ['12px', { lineHeight: '1.0', letterSpacing: '-0.12px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="w-full bg-canvas border-b border-hairline h-16 sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto h-full px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-lg">
+          <a href="../groups-dashboard/GroupsDashboard.html" class="inline-flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlo9tv9esu3ZYn361akd18N3ESAhwYyQOKNVPoMPAc-vdNV3Dgtt6_5LshHPpFsaCrPc-dR-3ZlEcBRpOvPxpMeWTwJoxLvXty8-NMH-1Fef8bj2wKePPR3gPmK90RYcckE3y54cbeY6F3ippLAjY82x8MEyLZnVCKc56AXx2pQDez31ntS9z1wlvyXExn5Q5YMJUsjkKvQQONT6R-tdspIL9GgJ6iSpQ4HI4D8lYR0XZTWA4B5KecTQ67TR7JuATpHeWQEP5q_NCD4Q" alt="SplitSure" class="h-8 w-auto object-contain mix-blend-multiply">
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xxs bg-canvas-parchment p-xxs rounded-pill border border-hairline">
+            <a href="../groups-dashboard/GroupsDashboard.html" data-design-text-token="caption-strong" class="h-8 px-md rounded-pill bg-canvas text-ink font-caption text-caption-strong inline-flex items-center border border-hairline">Groups</a>
+            <a href="../settlements/Settlements.html" data-design-text-token="caption" class="h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption inline-flex items-center">Settlements</a>
+            <a href="../account-logout/AccountLogout.html" data-design-text-token="caption" class="h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption inline-flex items-center">Account</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <a href="../account-logout/AccountLogout.html" class="h-9 inline-flex items-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill pl-xs pr-md hover:border-primary transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-fine text-fine-print">A</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-ink hidden sm:inline">Log out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-canvas-parchment">
+      <div class="max-w-[1200px] mx-auto px-lg pt-xl pb-section flex flex-col gap-lg">
+
+        <!-- Unified Top Hero Strip -->
+        <section class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <a href="../groups-dashboard/GroupsDashboard.html" class="inline-flex items-center gap-xxs text-primary font-caption text-caption-strong hover:underline w-fit">
+              <span class="material-symbols-outlined text-caption" aria-hidden="true">arrow_back</span>
+              <span>All groups</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="../receipt-verify/ReceiptVerify.html" class="h-10 inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
+                <span class="material-symbols-outlined text-caption text-on-primary" aria-hidden="true">upload_file</span>
+                <span>Upload Receipt</span>
+              </a>
+              <a href="../settlements/Settlements.html" class="h-10 inline-flex items-center justify-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:border-primary transition-colors duration-state-change">
+                <span>Settle Up</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-lg pt-sm border-t border-divider-soft">
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-wrap items-center gap-md">
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-ink">Goa Trip</h1>
+                <div class="flex items-center -space-x-2" aria-label="Group members">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">A</span>
+                  <span class="w-8 h-8 rounded-full bg-success-bg text-success ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">B</span>
+                  <span class="w-8 h-8 rounded-full bg-canvas-parchment text-ink border border-hairline ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">C</span>
+                  <span class="w-8 h-8 rounded-full bg-surface-pearl text-ink-muted-80 border border-hairline ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">D</span>
+                </div>
+                <span data-design-text-token="fine-print" class="inline-flex items-center bg-canvas-parchment text-ink-muted-80 border border-hairline rounded-pill px-sm py-xxs font-fine text-fine-print">
+                  Nov 2026 · 4 members
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-xl">
+                <div class="flex flex-col gap-xxs">
+                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Total Group Spend</span>
+                  <span data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums">₹4,900</span>
+                </div>
+                <div class="w-px h-8 bg-divider-soft hidden sm:block" aria-hidden="true"></div>
+                <div class="flex flex-col gap-xxs">
+                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">You Paid</span>
+                  <span data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums">₹2,400</span>
+                </div>
+                <div class="w-px h-8 bg-divider-soft hidden sm:block" aria-hidden="true"></div>
+                <div class="flex flex-col gap-xxs">
+                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Your Share</span>
+                  <span data-design-text-token="tagline" class="font-tagline text-tagline text-ink-muted-80 tabular-nums">₹900</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-canvas-parchment border border-hairline rounded-lg px-lg py-md flex flex-col gap-xxs min-w-[240px]">
+              <div class="flex items-center justify-between gap-md">
+                <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink-muted-80">Your Net Balance</span>
+                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-success bg-success-bg rounded-pill px-sm py-xxs">Owed to you</span>
+              </div>
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-success tabular-nums">+₹1,500</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2-Column Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- Left Main Column: Interactive Expense Feed -->
+          <section class="lg:col-span-8 bg-canvas border border-hairline rounded-lg overflow-hidden">
+            <div class="p-lg border-b border-divider-soft flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Expenses</h2>
+                <span id="expense-count-pill" data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80 bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs tabular-nums">3</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-sm">
+                <div role="tablist" aria-label="Filter expenses" class="flex items-center gap-xxs bg-canvas-parchment p-xxs rounded-pill border border-hairline">
+                  <button type="button" data-filter="all" aria-selected="true" class="filter-pill h-8 px-md rounded-pill bg-primary text-on-primary font-caption text-caption-strong transition-colors duration-state-change">All</button>
+                  <button type="button" data-filter="paid" aria-selected="false" class="filter-pill h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption transition-colors duration-state-change">You paid</button>
+                  <button type="button" data-filter="owe" aria-selected="false" class="filter-pill h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption transition-colors duration-state-change">You owe</button>
+                </div>
+                <a href="../receipt-verify/ReceiptVerify.html" data-design-text-token="caption-strong" class="font-caption text-caption-strong text-primary hover:underline px-xs">+ Add receipt</a>
+              </div>
+            </div>
+
+            <div id="expense-feed" class="divide-y divide-divider-soft">
+              <!-- Expense 1 -->
+              <article data-category="paid" class="expense-row p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-pearl transition-colors duration-state-change">
+                <div class="flex items-start gap-md">
+                  <span class="w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body" aria-hidden="true">restaurant</span>
+                  </span>
+                  <div class="flex flex-col gap-xxs">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <a href="../receipt-verify/ReceiptVerify.html" data-design-text-token="body-strong" class="font-body text-body-strong text-ink hover:text-primary transition-colors duration-state-change">Dinner — Fisherman&#39;s Wharf</a>
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xxs bg-success-bg text-success rounded-pill px-sm py-xxs">
+                        <span class="material-symbols-outlined text-fine-print" aria-hidden="true">check_circle</span>
+                        <span data-design-text-token="fine-print" class="font-fine text-fine-print">Verified</span>
+                      </span>
+                    </div>
+                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Paid by Asha · Split equally (4) · ₹600 each</p>
+                  </div>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-xxs pl-[60px] sm:pl-0 shrink-0">
+                  <span data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹2,400</span>
+                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-success tabular-nums">You lent ₹1,800</span>
+                </div>
+              </article>
+
+              <!-- Expense 2 -->
+              <article data-category="owe" class="expense-row p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-pearl transition-colors duration-state-change">
+                <div class="flex items-start gap-md">
+                  <span class="w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body" aria-hidden="true">local_taxi</span>
+                  </span>
+                  <div class="flex flex-col gap-xxs">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <a href="../receipt-verify/ReceiptVerify.html" data-design-text-token="body-strong" class="font-body text-body-strong text-ink hover:text-primary transition-colors duration-state-change">Airport Cab</a>
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xxs bg-success-bg text-success rounded-pill px-sm py-xxs">
+                        <span class="material-symbols-outlined text-fine-print" aria-hidden="true">check_circle</span>
+                        <span data-design-text-token="fine-print" class="font-fine text-fine-print">Verified</span>
+                      </span>
+                    </div>
+                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Paid by Bharat · Asha, Bharat, Chirag · ₹300 each</p>
+                  </div>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-xxs pl-[60px] sm:pl-0 shrink-0">
+                  <span data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹900</span>
+                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-error tabular-nums">You owe ₹300</span>
+                </div>
+              </article>
+
+              <!-- Expense 3 -->
+              <article data-category="other" class="expense-row p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-pearl transition-colors duration-state-change">
+                <div class="flex items-start gap-md">
+                  <span class="w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-ink-muted-80 inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body" aria-hidden="true">confirmation_number</span>
+                  </span>
+                  <div class="flex flex-col gap-xxs">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <a href="../receipt-verify/ReceiptVerify.html" data-design-text-token="body-strong" class="font-body text-body-strong text-ink hover:text-primary transition-colors duration-state-change">Water-Park Tickets</a>
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xxs bg-success-bg text-success rounded-pill px-sm py-xxs">
+                        <span class="material-symbols-outlined text-fine-print" aria-hidden="true">check_circle</span>
+                        <span data-design-text-token="fine-print" class="font-fine text-fine-print">Verified</span>
+                      </span>
+                    </div>
+                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Paid by Chirag · Chirag, Divya · ₹800 each</p>
+                  </div>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-xxs pl-[60px] sm:pl-0 shrink-0">
+                  <span data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹1,600</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Not involved</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Right Sidebar: Member Balances & Quick Settle -->
+          <aside class="lg:col-span-4 flex flex-col gap-lg">
+
+            <!-- Interactive Member Spend Chart Card -->
+            <section class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-lg">
+              <div class="flex flex-col gap-xxs">
+                <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Member Spend</h2>
+                <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Tap a member bar to inspect</p>
+              </div>
+
+              <!-- Interactive Vertical Bar Chart -->
+              <div class="grid grid-cols-4 gap-sm items-end pt-xs" role="listbox" aria-label="Select member to inspect spend">
+                <button type="button" role="option" aria-selected="true" data-member="asha" data-name="Asha (You)" data-paid="₹2,400" data-share="Share ₹900" data-net="+₹1,500" data-tone="success" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <div class="w-full h-[144px] flex items-end">
+                    <div class="member-bar-fill w-full rounded-md bg-primary transition-all duration-state-change ease-state-change" style="height: 100%;"></div>
+                  </div>
+                  <span data-design-text-token="caption-strong" class="member-bar-label font-caption text-caption-strong text-primary">Asha</span>
+                </button>
+
+                <button type="button" role="option" aria-selected="false" data-member="bharat" data-name="Bharat" data-paid="₹900" data-share="Share ₹900" data-net="₹0" data-tone="neutral" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <div class="w-full h-[144px] flex items-end">
+                    <div class="member-bar-fill w-full rounded-md bg-surface-chip-translucent group-hover:bg-hairline transition-all duration-state-change ease-state-change" style="height: 40%;"></div>
+                  </div>
+                  <span data-design-text-token="caption" class="member-bar-label font-caption text-caption text-ink-muted-80">Bharat</span>
+                </button>
+
+                <button type="button" role="option" aria-selected="false" data-member="chirag" data-name="Chirag" data-paid="₹1,600" data-share="Share ₹1,700" data-net="-₹100" data-tone="error" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <div class="w-full h-[144px] flex items-end">
+                    <div class="member-bar-fill w-full rounded-md bg-surface-chip-translucent group-hover:bg-hairline transition-all duration-state-change ease-state-change" style="height: 68%;"></div>
+                  </div>
+                  <span data-design-text-token="caption" class="member-bar-label font-caption text-caption text-ink-muted-80">Chirag</span>
+                </button>
+
+                <button type="button" role="option" aria-selected="false" data-member="divya" data-name="Divya" data-paid="₹0" data-share="Share ₹1,400" data-net="-₹1,400" data-tone="error" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <div class="w-full h-[144px] flex items-end">
+                    <div class="member-bar-fill w-full rounded-md bg-canvas-parchment border border-hairline group-hover:border-primary transition-all duration-state-change ease-state-change" style="height: 16%;"></div>
+                  </div>
+                  <span data-design-text-token="caption" class="member-bar-label font-caption text-caption text-ink-muted-80">Divya</span>
+                </button>
+              </div>
+
+              <!-- 2 Live Summary Tiles -->
+              <div class="grid grid-cols-2 gap-sm">
+                <div class="bg-canvas-parchment border border-hairline rounded-md p-md flex flex-col gap-xxs">
+                  <span data-design-text-token="fine-print" class="font-fine text-fine-print uppercase tracking-wider text-ink-muted-80">Paid</span>
+                  <span id="member-stat-paid" data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹2,400</span>
+                  <span id="member-stat-name" data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Asha (You)</span>
+                </div>
+
+                <div class="bg-canvas-parchment border border-hairline rounded-md p-md flex flex-col gap-xxs">
+                  <span data-design-text-token="fine-print" class="font-fine text-fine-print uppercase tracking-wider text-ink-muted-80">Net Balance</span>
+                  <span id="member-stat-net" data-design-text-token="body-strong" class="font-body text-body-strong text-success tabular-nums">+₹1,500</span>
+                  <span id="member-stat-share" data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Share ₹900</span>
+                </div>
+              </div>
+
+              <a href="../settlements/Settlements.html" class="h-10 w-full inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
+                <span>View Settlements</span>
+              </a>
+            </section>
+
+          </aside>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('.filter-pill');
+      const rows = document.querySelectorAll('.expense-row');
+      const countPill = document.getElementById('expense-count-pill');
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const filter = pill.getAttribute('data-filter');
+
+          pills.forEach(function (p) {
+            const active = p === pill;
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              p.classList.remove('text-ink-muted-80', 'hover:text-ink', 'font-caption', 'text-caption');
+              p.classList.add('bg-primary', 'text-on-primary', 'font-caption', 'text-caption-strong');
+            } else {
+              p.classList.remove('bg-primary', 'text-on-primary', 'text-caption-strong');
+              p.classList.add('text-ink-muted-80', 'hover:text-ink', 'font-caption', 'text-caption');
+            }
+          });
+
+          let visibleCount = 0;
+          rows.forEach(function (row) {
+            const cat = row.getAttribute('data-category');
+            const show = filter === 'all' || cat === filter;
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount += 1;
+          });
+
+          if (countPill) {
+            countPill.textContent = String(visibleCount);
+          }
+        });
+      });
+
+      const memberBtns = document.querySelectorAll('.member-bar-btn');
+      const statPaid = document.getElementById('member-stat-paid');
+      const statName = document.getElementById('member-stat-name');
+      const statNet = document.getElementById('member-stat-net');
+      const statShare = document.getElementById('member-stat-share');
+
+      memberBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          memberBtns.forEach(function (b) {
+            const active = b === btn;
+            const fill = b.querySelector('.member-bar-fill');
+            const label = b.querySelector('.member-bar-label');
+            const isZero = b.getAttribute('data-member') === 'divya';
+
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+
+            if (fill) {
+              fill.classList.remove('bg-primary', 'bg-surface-chip-translucent', 'group-hover:bg-hairline', 'bg-canvas-parchment', 'border', 'border-hairline', 'group-hover:border-primary');
+              if (active) {
+                fill.classList.add('bg-primary');
+              } else if (isZero) {
+                fill.classList.add('bg-canvas-parchment', 'border', 'border-hairline', 'group-hover:border-primary');
+              } else {
+                fill.classList.add('bg-surface-chip-translucent', 'group-hover:bg-hairline');
+              }
+            }
+
+            if (label) {
+              label.classList.remove('text-primary', 'text-caption-strong', 'text-ink-muted-80', 'text-caption');
+              if (active) {
+                label.classList.add('text-caption-strong', 'text-primary');
+              } else {
+                label.classList.add('text-caption', 'text-ink-muted-80');
+              }
+            }
+          });
+
+          if (statPaid) statPaid.textContent = btn.getAttribute('data-paid') || '';
+          if (statName) statName.textContent = btn.getAttribute('data-name') || '';
+          if (statShare) statShare.textContent = btn.getAttribute('data-share') || '';
+
+          if (statNet) {
+            const tone = btn.getAttribute('data-tone');
+            statNet.textContent = btn.getAttribute('data-net') || '';
+            statNet.classList.remove('text-success', 'text-error', 'text-ink-muted-80');
+            if (tone === 'success') {
+              statNet.classList.add('text-success');
+            } else if (tone === 'error') {
+              statNet.classList.add('text-error');
+            } else {
+              statNet.classList.add('text-ink-muted-80');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
