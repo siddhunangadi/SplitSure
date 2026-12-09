@@ -2,10 +2,25 @@ import os
 import psycopg2
 from dotenv import load_dotenv
 from fastapi import FastAPI
-
+from fastapi.middleware.cors import CORSMiddleware
 load_dotenv()
 
 app = FastAPI(title="SplitSure API")
+
+
+# Which websites may call this API from a browser.
+# Set ALLOWED_ORIGIN_REGEX on Render; locally it defaults to localhost.
+ALLOWED_ORIGIN_REGEX = os.getenv(
+    "ALLOWED_ORIGIN_REGEX",
+    r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=ALLOWED_ORIGIN_REGEX,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
