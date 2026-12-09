@@ -48,7 +48,7 @@ async function loadGroup() {
       group_members ( user_id, role, profiles ( full_name, email ) ),
       expenses ( id, description, amount, paid_by, spent_on, created_at, created_by, receipt_url,
                  expense_splits ( user_id, amount ) ),
-      settlements ( from_user, to_user, amount, status )
+      settlements ( id, from_user, to_user, amount, status, paid_at )
     `)
     .eq("id", groupId)
     .maybeSingle();
@@ -163,7 +163,7 @@ function expenseRow(e) {
     const lent = Number(e.amount) - Number(myPart?.amount || 0);
     right.append(el("span", "font-caption text-caption-strong text-success tabular-nums", lent > 0 ? `You lent ${money(lent)}` : "Only you"));
   } else if (myPart) {
-    right.append(el("span", "font-caption text-caption-strong text-error tabular-nums", `You owe ${money(Number(myPart.amount))}`));
+    right.append(el("span", "font-caption text-caption-strong text-error tabular-nums", `You borrowed ${money(Number(myPart.amount))}`));
   } else {
     right.append(el("span", "font-caption text-caption text-ink-muted-80", "Not involved"));
   }
@@ -173,15 +173,50 @@ function expenseRow(e) {
   return row;
 }
 
+// A paid settle-up shown in the feed, e.g. "You paid SIDDHU · ₹500"
+function settlementRow(s) {
+  const row = el("article", "p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md bg-success-bg/40 hover:bg-surface-pearl transition-colors duration-state-change");
+  const left = el("div", "flex items-start gap-md");
+  const iconWrap = el("span", "w-11 h-11 rounded-full bg-success-bg border border-hairline text-success inline-flex items-center justify-center shrink-0");
+  iconWrap.append(icon("check_circle"));
+  const text = el("div", "flex flex-col gap-xxs");
+  const to = s.to_user === me.id ? "you" : displayName(s.to_user);
+  text.append(
+    el("span", "font-body text-body-strong text-ink", `${displayName(s.from_user)} paid ${to}`),
+    el("p", "font-caption text-caption text-ink-muted-80",
+      `${new Date(s.paid_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · Settled via Razorpay`),
+  );
+  left.append(iconWrap, text);
+  const right = el("div", "flex sm:flex-col items-center sm:items-end justify-between gap-xxs pl-[60px] sm:pl-0 shrink-0");
+  right.append(
+    el("span", "font-body text-body-strong text-ink tabular-nums", money(Number(s.amount))),
+    el("span", "font-caption text-caption-strong text-success", "Settlement"),
+  );
+  row.append(left, right);
+  return row;
+}
+
+// When something happened, for sorting the feed newest first
+function expenseTime(e) {
+  const created = new Date(e.created_at);
+  return created.toLocaleDateString("en-CA") === e.spent_on ? created : new Date(e.spent_on + "T12:00:00");
+}
+
 function renderFeed() {
   const feed = document.getElementById("expense-feed");
-  const rows = group.expenses
+  const items = group.expenses
     .filter((e) => {
       if (activeFilter === "all") return true;
       if (activeFilter === "paid") return e.paid_by === me.id;
       return e.paid_by !== me.id && e.expense_splits.some((s) => s.user_id === me.id);
     })
-    .map(expenseRow);
+    .map((e) => ({ time: expenseTime(e), node: () => expenseRow(e) }));
+  if (activeFilter === "all") {
+    for (const s of group.settlements) {
+      if (s.status === "paid") items.push({ time: new Date(s.paid_at), node: () => settlementRow(s) });
+    }
+  }
+  const rows = items.sort((a, b) => b.time - a.time).map((i) => i.node());
 
   if (rows.length === 0) {
     const msg = group.expenses.length === 0 ? "No expenses yet. Click “Add Expense” to add the first one." : "Nothing here.";
