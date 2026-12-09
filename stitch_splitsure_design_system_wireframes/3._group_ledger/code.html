@@ -152,11 +152,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </a>
 
             <div class="flex flex-wrap items-center gap-sm">
-              <a href="/4._upload_ai_verify/code.html" class="h-10 inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
+              <a data-group-link href="/4._upload_ai_verify/code.html" class="h-10 inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
                 <span class="material-symbols-outlined text-caption text-on-primary" aria-hidden="true">upload_file</span>
                 <span>Upload Receipt</span>
               </a>
-              <a href="/5._settlements_razorpay/code.html" class="h-10 inline-flex items-center justify-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:border-primary transition-colors duration-state-change">
+              <button id="add-expense-btn" type="button" class="h-10 inline-flex items-center justify-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-caption" aria-hidden="true">add</span>
+                <span>Add Expense</span>
+              </button>
+              <a data-group-link href="/5._settlements_razorpay/code.html" class="h-10 inline-flex items-center justify-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:border-primary transition-colors duration-state-change">
                 <span>Settle Up</span>
               </a>
             </div>
@@ -165,32 +169,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-lg pt-sm border-t border-divider-soft">
             <div class="flex flex-col gap-md">
               <div class="flex flex-wrap items-center gap-md">
-                <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-ink">Goa Trip</h1>
-                <div class="flex items-center -space-x-2" aria-label="Group members">
-                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">A</span>
-                  <span class="w-8 h-8 rounded-full bg-success-bg text-success ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">B</span>
-                  <span class="w-8 h-8 rounded-full bg-canvas-parchment text-ink border border-hairline ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">C</span>
-                  <span class="w-8 h-8 rounded-full bg-surface-pearl text-ink-muted-80 border border-hairline ring-2 ring-canvas inline-flex items-center justify-center font-fine text-fine-print">D</span>
+                <h1 id="group-name" data-design-text-token="display-lg" class="font-display text-display-lg text-ink">…</h1>
+                <div id="group-avatars" class="flex items-center -space-x-2" aria-label="Group members">
                 </div>
                 <span data-design-text-token="fine-print" class="inline-flex items-center bg-canvas-parchment text-ink-muted-80 border border-hairline rounded-pill px-sm py-xxs font-fine text-fine-print">
-                  Nov 2026 · 4 members
+                  <span id="group-meta"></span>
                 </span>
               </div>
 
               <div class="flex flex-wrap items-center gap-xl">
                 <div class="flex flex-col gap-xxs">
                   <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Total Group Spend</span>
-                  <span data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums">₹4,900</span>
+                  <span id="stat-total" data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums">₹0</span>
                 </div>
                 <div class="w-px h-8 bg-divider-soft hidden sm:block" aria-hidden="true"></div>
                 <div class="flex flex-col gap-xxs">
                   <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">You Paid</span>
-                  <span data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums">₹2,400</span>
+                  <span id="stat-paid" data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums">₹0</span>
                 </div>
                 <div class="w-px h-8 bg-divider-soft hidden sm:block" aria-hidden="true"></div>
                 <div class="flex flex-col gap-xxs">
                   <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Your Share</span>
-                  <span data-design-text-token="tagline" class="font-tagline text-tagline text-ink-muted-80 tabular-nums">₹900</span>
+                  <span id="stat-share" data-design-text-token="tagline" class="font-tagline text-tagline text-ink-muted-80 tabular-nums">₹0</span>
                 </div>
               </div>
             </div>
@@ -198,9 +198,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="bg-canvas-parchment border border-hairline rounded-lg px-lg py-md flex flex-col gap-xxs min-w-[240px]">
               <div class="flex items-center justify-between gap-md">
                 <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink-muted-80">Your Net Balance</span>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-success bg-success-bg rounded-pill px-sm py-xxs">Owed to you</span>
+                <span id="net-pill" data-design-text-token="fine-print" class="font-fine text-fine-print text-success bg-success-bg rounded-pill px-sm py-xxs">Settled</span>
               </div>
-              <p data-design-text-token="display-lg" class="font-display text-display-lg text-success tabular-nums">+₹1,500</p>
+              <p id="net-amount" data-design-text-token="display-lg" class="font-display text-display-lg text-ink tabular-nums">₹0</p>
             </div>
           </div>
         </section>
@@ -213,7 +213,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="p-lg border-b border-divider-soft flex flex-wrap items-center justify-between gap-md">
               <div class="flex items-center gap-sm">
                 <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Expenses</h2>
-                <span id="expense-count-pill" data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80 bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs tabular-nums">3</span>
+                <span id="expense-count-pill" data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80 bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs tabular-nums">0</span>
               </div>
 
               <div class="flex flex-wrap items-center gap-sm">
@@ -222,79 +222,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <button type="button" data-filter="paid" aria-selected="false" class="filter-pill h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption transition-colors duration-state-change">You paid</button>
                   <button type="button" data-filter="owe" aria-selected="false" class="filter-pill h-8 px-md rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption transition-colors duration-state-change">You owe</button>
                 </div>
-                <a href="/4._upload_ai_verify/code.html" data-design-text-token="caption-strong" class="font-caption text-caption-strong text-primary hover:underline px-xs">+ Add receipt</a>
+                <a data-group-link href="/4._upload_ai_verify/code.html" data-design-text-token="caption-strong" class="font-caption text-caption-strong text-primary hover:underline px-xs">+ Add receipt</a>
               </div>
             </div>
 
             <div id="expense-feed" class="divide-y divide-divider-soft">
-              <!-- Expense 1 -->
-              <article data-category="paid" class="expense-row p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-pearl transition-colors duration-state-change">
-                <div class="flex items-start gap-md">
-                  <span class="w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-primary inline-flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-body" aria-hidden="true">restaurant</span>
-                  </span>
-                  <div class="flex flex-col gap-xxs">
-                    <div class="flex flex-wrap items-center gap-xs">
-                      <a href="/4._upload_ai_verify/code.html" data-design-text-token="body-strong" class="font-body text-body-strong text-ink hover:text-primary transition-colors duration-state-change">Dinner — Fisherman&#39;s Wharf</a>
-                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xxs bg-success-bg text-success rounded-pill px-sm py-xxs">
-                        <span class="material-symbols-outlined text-fine-print" aria-hidden="true">check_circle</span>
-                        <span data-design-text-token="fine-print" class="font-fine text-fine-print">Verified</span>
-                      </span>
-                    </div>
-                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Paid by Asha · Split equally (4) · ₹600 each</p>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-xxs pl-[60px] sm:pl-0 shrink-0">
-                  <span data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹2,400</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-success tabular-nums">You lent ₹1,800</span>
-                </div>
-              </article>
-
-              <!-- Expense 2 -->
-              <article data-category="owe" class="expense-row p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-pearl transition-colors duration-state-change">
-                <div class="flex items-start gap-md">
-                  <span class="w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-primary inline-flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-body" aria-hidden="true">local_taxi</span>
-                  </span>
-                  <div class="flex flex-col gap-xxs">
-                    <div class="flex flex-wrap items-center gap-xs">
-                      <a href="/4._upload_ai_verify/code.html" data-design-text-token="body-strong" class="font-body text-body-strong text-ink hover:text-primary transition-colors duration-state-change">Airport Cab</a>
-                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xxs bg-success-bg text-success rounded-pill px-sm py-xxs">
-                        <span class="material-symbols-outlined text-fine-print" aria-hidden="true">check_circle</span>
-                        <span data-design-text-token="fine-print" class="font-fine text-fine-print">Verified</span>
-                      </span>
-                    </div>
-                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Paid by Bharat · Asha, Bharat, Chirag · ₹300 each</p>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-xxs pl-[60px] sm:pl-0 shrink-0">
-                  <span data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹900</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-error tabular-nums">You owe ₹300</span>
-                </div>
-              </article>
-
-              <!-- Expense 3 -->
-              <article data-category="other" class="expense-row p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-pearl transition-colors duration-state-change">
-                <div class="flex items-start gap-md">
-                  <span class="w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-ink-muted-80 inline-flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-body" aria-hidden="true">confirmation_number</span>
-                  </span>
-                  <div class="flex flex-col gap-xxs">
-                    <div class="flex flex-wrap items-center gap-xs">
-                      <a href="/4._upload_ai_verify/code.html" data-design-text-token="body-strong" class="font-body text-body-strong text-ink hover:text-primary transition-colors duration-state-change">Water-Park Tickets</a>
-                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xxs bg-success-bg text-success rounded-pill px-sm py-xxs">
-                        <span class="material-symbols-outlined text-fine-print" aria-hidden="true">check_circle</span>
-                        <span data-design-text-token="fine-print" class="font-fine text-fine-print">Verified</span>
-                      </span>
-                    </div>
-                    <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Paid by Chirag · Chirag, Divya · ₹800 each</p>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-xxs pl-[60px] sm:pl-0 shrink-0">
-                  <span data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹1,600</span>
-                  <span data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Not involved</span>
-                </div>
-              </article>
+              <p class="p-lg font-caption text-caption text-ink-muted-80">Loading expenses…</p>
             </div>
           </section>
 
@@ -309,52 +242,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <!-- Interactive Vertical Bar Chart -->
-              <div class="grid grid-cols-4 gap-sm items-end pt-xs" role="listbox" aria-label="Select member to inspect spend">
-                <button type="button" role="option" aria-selected="true" data-member="asha" data-name="Asha (You)" data-paid="₹2,400" data-share="Share ₹900" data-net="+₹1,500" data-tone="success" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  <div class="w-full h-[144px] flex items-end">
-                    <div class="member-bar-fill w-full rounded-md bg-primary transition-all duration-state-change ease-state-change" style="height: 100%;"></div>
-                  </div>
-                  <span data-design-text-token="caption-strong" class="member-bar-label font-caption text-caption-strong text-primary">Asha</span>
-                </button>
-
-                <button type="button" role="option" aria-selected="false" data-member="bharat" data-name="Bharat" data-paid="₹900" data-share="Share ₹900" data-net="₹0" data-tone="neutral" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  <div class="w-full h-[144px] flex items-end">
-                    <div class="member-bar-fill w-full rounded-md bg-surface-chip-translucent group-hover:bg-hairline transition-all duration-state-change ease-state-change" style="height: 40%;"></div>
-                  </div>
-                  <span data-design-text-token="caption" class="member-bar-label font-caption text-caption text-ink-muted-80">Bharat</span>
-                </button>
-
-                <button type="button" role="option" aria-selected="false" data-member="chirag" data-name="Chirag" data-paid="₹1,600" data-share="Share ₹1,700" data-net="-₹100" data-tone="error" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  <div class="w-full h-[144px] flex items-end">
-                    <div class="member-bar-fill w-full rounded-md bg-surface-chip-translucent group-hover:bg-hairline transition-all duration-state-change ease-state-change" style="height: 68%;"></div>
-                  </div>
-                  <span data-design-text-token="caption" class="member-bar-label font-caption text-caption text-ink-muted-80">Chirag</span>
-                </button>
-
-                <button type="button" role="option" aria-selected="false" data-member="divya" data-name="Divya" data-paid="₹0" data-share="Share ₹1,400" data-net="-₹1,400" data-tone="error" class="member-bar-btn group flex flex-col items-center gap-xs rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  <div class="w-full h-[144px] flex items-end">
-                    <div class="member-bar-fill w-full rounded-md bg-canvas-parchment border border-hairline group-hover:border-primary transition-all duration-state-change ease-state-change" style="height: 16%;"></div>
-                  </div>
-                  <span data-design-text-token="caption" class="member-bar-label font-caption text-caption text-ink-muted-80">Divya</span>
-                </button>
-              </div>
+              <div id="member-bars" class="grid gap-sm items-end pt-xs" role="listbox" aria-label="Select member to inspect spend"></div>
 
               <!-- 2 Live Summary Tiles -->
               <div class="grid grid-cols-2 gap-sm">
                 <div class="bg-canvas-parchment border border-hairline rounded-md p-md flex flex-col gap-xxs">
                   <span data-design-text-token="fine-print" class="font-fine text-fine-print uppercase tracking-wider text-ink-muted-80">Paid</span>
-                  <span id="member-stat-paid" data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹2,400</span>
-                  <span id="member-stat-name" data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Asha (You)</span>
+                  <span id="member-stat-paid" data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹0</span>
+                  <span id="member-stat-name" data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">—</span>
                 </div>
 
                 <div class="bg-canvas-parchment border border-hairline rounded-md p-md flex flex-col gap-xxs">
                   <span data-design-text-token="fine-print" class="font-fine text-fine-print uppercase tracking-wider text-ink-muted-80">Net Balance</span>
-                  <span id="member-stat-net" data-design-text-token="body-strong" class="font-body text-body-strong text-success tabular-nums">+₹1,500</span>
-                  <span id="member-stat-share" data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Share ₹900</span>
+                  <span id="member-stat-net" data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹0</span>
+                  <span id="member-stat-share" data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Share ₹0</span>
                 </div>
               </div>
 
-              <a href="/5._settlements_razorpay/code.html" class="h-10 w-full inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
+              <a data-group-link href="/5._settlements_razorpay/code.html" class="h-10 w-full inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
                 <span>View Settlements</span>
               </a>
             </section>
@@ -368,99 +273,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script>
-    (function () {
-      const pills = document.querySelectorAll('.filter-pill');
-      const rows = document.querySelectorAll('.expense-row');
-      const countPill = document.getElementById('expense-count-pill');
-
-      pills.forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          const filter = pill.getAttribute('data-filter');
-
-          pills.forEach(function (p) {
-            const active = p === pill;
-            p.setAttribute('aria-selected', active ? 'true' : 'false');
-            if (active) {
-              p.classList.remove('text-ink-muted-80', 'hover:text-ink', 'font-caption', 'text-caption');
-              p.classList.add('bg-primary', 'text-on-primary', 'font-caption', 'text-caption-strong');
-            } else {
-              p.classList.remove('bg-primary', 'text-on-primary', 'text-caption-strong');
-              p.classList.add('text-ink-muted-80', 'hover:text-ink', 'font-caption', 'text-caption');
-            }
-          });
-
-          let visibleCount = 0;
-          rows.forEach(function (row) {
-            const cat = row.getAttribute('data-category');
-            const show = filter === 'all' || cat === filter;
-            row.style.display = show ? '' : 'none';
-            if (show) visibleCount += 1;
-          });
-
-          if (countPill) {
-            countPill.textContent = String(visibleCount);
-          }
-        });
-      });
-
-      const memberBtns = document.querySelectorAll('.member-bar-btn');
-      const statPaid = document.getElementById('member-stat-paid');
-      const statName = document.getElementById('member-stat-name');
-      const statNet = document.getElementById('member-stat-net');
-      const statShare = document.getElementById('member-stat-share');
-
-      memberBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          memberBtns.forEach(function (b) {
-            const active = b === btn;
-            const fill = b.querySelector('.member-bar-fill');
-            const label = b.querySelector('.member-bar-label');
-            const isZero = b.getAttribute('data-member') === 'divya';
-
-            b.setAttribute('aria-selected', active ? 'true' : 'false');
-
-            if (fill) {
-              fill.classList.remove('bg-primary', 'bg-surface-chip-translucent', 'group-hover:bg-hairline', 'bg-canvas-parchment', 'border', 'border-hairline', 'group-hover:border-primary');
-              if (active) {
-                fill.classList.add('bg-primary');
-              } else if (isZero) {
-                fill.classList.add('bg-canvas-parchment', 'border', 'border-hairline', 'group-hover:border-primary');
-              } else {
-                fill.classList.add('bg-surface-chip-translucent', 'group-hover:bg-hairline');
-              }
-            }
-
-            if (label) {
-              label.classList.remove('text-primary', 'text-caption-strong', 'text-ink-muted-80', 'text-caption');
-              if (active) {
-                label.classList.add('text-caption-strong', 'text-primary');
-              } else {
-                label.classList.add('text-caption', 'text-ink-muted-80');
-              }
-            }
-          });
-
-          if (statPaid) statPaid.textContent = btn.getAttribute('data-paid') || '';
-          if (statName) statName.textContent = btn.getAttribute('data-name') || '';
-          if (statShare) statShare.textContent = btn.getAttribute('data-share') || '';
-
-          if (statNet) {
-            const tone = btn.getAttribute('data-tone');
-            statNet.textContent = btn.getAttribute('data-net') || '';
-            statNet.classList.remove('text-success', 'text-error', 'text-ink-muted-80');
-            if (tone === 'success') {
-              statNet.classList.add('text-success');
-            } else if (tone === 'error') {
-              statNet.classList.add('text-error');
-            } else {
-              statNet.classList.add('text-ink-muted-80');
-            }
-          }
-        });
-      });
-    })();
-  </script>
+  <script src="/ledger.js" defer></script>
 
 
 </body></html>
