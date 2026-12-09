@@ -42,3 +42,32 @@ if (signupForm) {
     }
   });
 }
+
+// 3. Sign-in form
+const signinForm = document.getElementById("signin-form");
+
+if (signinForm) {
+  signinForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("signin-email").value.trim();
+    const password = document.getElementById("password-input").value;
+
+    const button = signinForm.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+
+    button.disabled = false;
+    button.textContent = originalText;
+
+    if (error) {
+      alert("Sign in failed: " + error.message);
+      return;
+    }
+
+    window.location.href = "/2._groups_dashboard/code.html";
+  });
+}

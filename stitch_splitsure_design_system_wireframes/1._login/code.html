@@ -193,10 +193,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
 
-          <form action="/2._groups_dashboard/code.html" class="flex flex-col gap-sm">
+          <form id="signin-form" action="/2._groups_dashboard/code.html" class="flex flex-col gap-sm">
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-xxs">
               <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink pl-xs">Email</span>
-              <input type="email" placeholder="asha@example.com" autocomplete="email" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
+              <input id="signin-email" type="email" placeholder="asha@example.com" autocomplete="email" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
             </label>
 
             <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xxs">
