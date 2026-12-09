@@ -6,13 +6,15 @@ window.sb = sb;
 // Hide the page until we know who is looking at it
 document.documentElement.style.visibility = "hidden";
 
-sb.auth.getSession().then(({ data }) => {
+// Page scripts wait for this: `const user = await window.sessionReady;`
+window.sessionReady = sb.auth.getSession().then(({ data }) => {
   if (!data.session) {
     window.location.replace("/1._login/code.html"); // not logged in
-  } else {
-    window.currentUser = data.session.user;
-    document.documentElement.style.visibility = ""; // show the page
+    return new Promise(() => {}); // never resolves: page code must not run
   }
+  window.currentUser = data.session.user;
+  document.documentElement.style.visibility = ""; // show the page
+  return data.session.user;
 });
 
 // Any link to the login page counts as "Log out"

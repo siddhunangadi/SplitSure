@@ -146,12 +146,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Balance Summary Card -->
         <section aria-label="Balance summary" class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col md:flex-row md:items-center justify-between gap-lg">
           <div class="flex flex-col gap-xs">
-            <h1 data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink-muted-80">Total owed to you</h1>
+            <h1 id="balance-label" data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink-muted-80">Total owed to you</h1>
             <div class="flex flex-wrap items-center gap-md">
-              <span data-design-text-token="display-lg" class="font-display text-display-lg text-ink tabular-nums">+₹2,850</span>
+              <span id="balance-total" data-design-text-token="display-lg" class="font-display text-display-lg text-ink tabular-nums">₹0</span>
               <span class="inline-flex items-center gap-xs bg-success-bg text-success rounded-pill px-sm py-xxs font-fine text-fine-print">
                 <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
-                Across 2 groups
+                <span id="balance-groups">Across 0 groups</span>
               </span>
             </div>
           </div>
@@ -170,132 +170,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Search & Filter Bar -->
         <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-md">
           <div class="flex items-center gap-xs" role="tablist" aria-label="Filter groups">
-            <button type="button" class="h-9 px-md rounded-pill bg-primary text-on-primary font-caption text-caption-strong">All (3)</button>
-            <button type="button" class="h-9 px-md rounded-pill bg-canvas text-ink-muted-80 border border-hairline font-caption text-caption hover:text-ink">Owed to you (2)</button>
-            <button type="button" class="h-9 px-md rounded-pill bg-canvas text-ink-muted-80 border border-hairline font-caption text-caption hover:text-ink">Settled (1)</button>
+            <button type="button" data-filter="all" class="h-9 px-md rounded-pill bg-primary text-on-primary font-caption text-caption-strong">All (0)</button>
+            <button type="button" data-filter="owed" class="h-9 px-md rounded-pill bg-canvas text-ink-muted-80 border border-hairline font-caption text-caption hover:text-ink">Owed to you (0)</button>
+            <button type="button" data-filter="settled" class="h-9 px-md rounded-pill bg-canvas text-ink-muted-80 border border-hairline font-caption text-caption hover:text-ink">Settled (0)</button>
           </div>
 
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="w-full sm:w-72">
             <span class="sr-only">Search groups</span>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined text-caption text-ink-muted-80 absolute left-md pointer-events-none" aria-hidden="true">search</span>
-              <input type="search" placeholder="Search groups..." class="w-full h-10 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill pl-xxl pr-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
+              <input id="group-search" type="search" placeholder="Search groups..." class="w-full h-10 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill pl-xxl pr-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
             </div>
           </label>
         </section>
 
         <!-- Groups Grid -->
-        <section aria-label="Your groups" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <section id="groups-grid" aria-label="Your groups" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
 
-          <!-- Group 1: Goa Trip -->
-          <a href="/3._group_ledger/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-canvas border border-hairline rounded-lg p-lg flex flex-col justify-between gap-lg hover:border-primary transition-colors duration-state-change">
-            <div class="flex flex-col gap-md">
-              <div class="flex items-start justify-between gap-sm">
-                <div class="flex flex-col gap-xxs">
-                  <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Goa Trip</h2>
-                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Nov 2026 · 3 receipts</span>
-                </div>
-                <span class="inline-flex items-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-sm py-xxs shrink-0">
-                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
-                  <span data-design-text-token="fine-print" class="font-fine text-fine-print">2 pending</span>
-                </span>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div class="flex -space-x-2" aria-label="4 members">
-                  <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">A</span>
-                  <span class="w-7 h-7 rounded-full bg-success-bg text-success border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">B</span>
-                  <span class="w-7 h-7 rounded-full bg-canvas-parchment text-ink border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">C</span>
-                  <span class="w-7 h-7 rounded-full bg-surface-pearl text-ink-muted-80 border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">D</span>
-                </div>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">4 members</span>
-              </div>
-            </div>
-
-            <div class="pt-md border-t border-divider-soft flex items-center justify-between">
-              <div>
-                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Total spend</p>
-                <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹4,900</p>
-              </div>
-              <div class="text-right">
-                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Owed to you</p>
-                <p data-design-text-token="body-strong" class="font-body text-body-strong text-primary tabular-nums">+₹1,500</p>
-              </div>
-            </div>
-          </a>
-
-          <!-- Group 2: Flat 402 -->
-          <a href="/3._group_ledger/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-canvas border border-hairline rounded-lg p-lg flex flex-col justify-between gap-lg hover:border-primary transition-colors duration-state-change">
-            <div class="flex flex-col gap-md">
-              <div class="flex items-start justify-between gap-sm">
-                <div class="flex flex-col gap-xxs">
-                  <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Flat 402</h2>
-                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Indiranagar · 6 receipts</span>
-                </div>
-                <span class="inline-flex items-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-sm py-xxs shrink-0">
-                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
-                  <span data-design-text-token="fine-print" class="font-fine text-fine-print">1 pending</span>
-                </span>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div class="flex -space-x-2" aria-label="3 members">
-                  <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">A</span>
-                  <span class="w-7 h-7 rounded-full bg-success-bg text-success border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">M</span>
-                  <span class="w-7 h-7 rounded-full bg-canvas-parchment text-ink border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">R</span>
-                </div>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">3 members</span>
-              </div>
-            </div>
-
-            <div class="pt-md border-t border-divider-soft flex items-center justify-between">
-              <div>
-                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Total spend</p>
-                <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹12,450</p>
-              </div>
-              <div class="text-right">
-                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Owed to you</p>
-                <p data-design-text-token="body-strong" class="font-body text-body-strong text-primary tabular-nums">+₹1,350</p>
-              </div>
-            </div>
-          </a>
-
-          <!-- Group 3: Campus Tech Fest -->
-          <a href="/3._group_ledger/code.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-canvas border border-hairline rounded-lg p-lg flex flex-col justify-between gap-lg hover:border-primary transition-colors duration-state-change">
-            <div class="flex flex-col gap-md">
-              <div class="flex items-start justify-between gap-sm">
-                <div class="flex flex-col gap-xxs">
-                  <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Campus Tech Fest</h2>
-                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Oct 2026 · 14 receipts</span>
-                </div>
-                <span class="inline-flex items-center gap-xs bg-canvas-parchment text-success border border-hairline rounded-pill px-sm py-xxs shrink-0">
-                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="fine-print" class="font-fine text-fine-print">Settled</span>
-                </span>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div class="flex -space-x-2" aria-label="8 members">
-                  <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">A</span>
-                  <span class="w-7 h-7 rounded-full bg-success-bg text-success border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">K</span>
-                  <span class="w-7 h-7 rounded-full bg-canvas-parchment text-ink border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">S</span>
-                  <span class="w-7 h-7 rounded-full bg-surface-pearl text-ink-muted-80 border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">+5</span>
-                </div>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">8 members</span>
-              </div>
-            </div>
-
-            <div class="pt-md border-t border-divider-soft flex items-center justify-between">
-              <div>
-                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Total spend</p>
-                <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹38,200</p>
-              </div>
-              <div class="text-right">
-                <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Your balance</p>
-                <p data-design-text-token="body-strong" class="font-body text-body-strong text-ink tabular-nums">₹0</p>
-              </div>
-            </div>
-          </a>
+          <p id="groups-empty" class="md:col-span-3 font-caption text-caption text-ink-muted-80">Loading your groups…</p>
 
         </section>
 
@@ -306,32 +198,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a href="/5._settlements_razorpay/code.html" data-design-text-token="caption-strong" class="font-caption text-caption-strong text-primary hover:underline">View settlements</a>
           </div>
 
-          <div class="divide-y divide-divider-soft">
-            <div class="py-sm flex items-center justify-between gap-md">
-              <div class="flex items-center gap-sm">
-                <span class="w-9 h-9 rounded-full bg-canvas-parchment border border-hairline inline-flex items-center justify-center text-primary">
-                  <span class="material-symbols-outlined text-caption" aria-hidden="true">payments</span>
-                </span>
-                <div>
-                  <p data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Chirag paid you ₹100</p>
-                  <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Goa Trip · Just now</p>
-                </div>
-              </div>
-              <span class="font-caption text-caption-strong text-success tabular-nums">+₹100</span>
-            </div>
-
-            <div class="py-sm flex items-center justify-between gap-md">
-              <div class="flex items-center gap-sm">
-                <span class="w-9 h-9 rounded-full bg-canvas-parchment border border-hairline inline-flex items-center justify-center text-ink">
-                  <span class="material-symbols-outlined text-caption" aria-hidden="true">receipt_long</span>
-                </span>
-                <div>
-                  <p data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Fisherman&#39;s Wharf added</p>
-                  <p data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Goa Trip · Split equally (4)</p>
-                </div>
-              </div>
-              <span class="font-caption text-caption-strong text-ink tabular-nums">₹2,400</span>
-            </div>
+          <div id="recent-activity" class="divide-y divide-divider-soft">
+            <p class="py-sm font-caption text-caption text-ink-muted-80">Loading…</p>
           </div>
         </section>
 
@@ -359,12 +227,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <form id="new-group-form" class="flex flex-col gap-md">
         <label class="flex flex-col gap-xs">
           <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Group name</span>
-          <input id="new-group-name" type="text" required placeholder="e.g. Weekend Trip" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
+          <input id="new-group-name" type="text" placeholder="e.g. Weekend Trip" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
         </label>
 
         <label class="flex flex-col gap-xs">
-          <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Members (optional)</span>
-          <input id="new-group-members" type="text" placeholder="Add names, comma-separated" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
+          <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Or join a group with its invite code</span>
+          <input id="new-group-code" type="text" maxlength="8" autocomplete="off" placeholder="e.g. 4F7A2C9B" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
         </label>
 
         <div class="flex items-center justify-end gap-sm pt-xs">
@@ -379,79 +247,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <script>
-    (() => {
-      const openBtn = document.getElementById('open-new-group-btn');
-      const closeBtn = document.getElementById('close-new-group-btn');
-      const cancelBtn = document.getElementById('cancel-new-group-btn');
-      const modal = document.getElementById('new-group-modal');
-      const form = document.getElementById('new-group-form');
-      const nameInput = document.getElementById('new-group-name');
-      const membersInput = document.getElementById('new-group-members');
-      const groupsGrid = document.querySelector('section[aria-label="Your groups"]');
-
-      const openModal = () => {
-        modal.classList.remove('hidden');
-        nameInput.focus();
-      };
-      const closeModal = () => {
-        modal.classList.add('hidden');
-        form.reset();
-      };
-
-      openBtn.addEventListener('click', openModal);
-      closeBtn.addEventListener('click', closeModal);
-      cancelBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = nameInput.value.trim();
-        if (!title) return;
-        const rawMembers = membersInput.value.split(',').map((m) => m.trim()).filter(Boolean);
-        const memberCount = rawMembers.length + 1;
-
-        const card = document.createElement('a');
-        card.href = '/3._group_ledger/code.html';
-        card.className = 'h-full bg-canvas border border-hairline rounded-lg p-lg flex flex-col justify-between gap-lg hover:border-primary transition-colors duration-state-change';
-        card.innerHTML = `
-          <div class="flex flex-col gap-md">
-            <div class="flex items-start justify-between gap-sm">
-              <div class="flex flex-col gap-xxs">
-                <h2 class="font-tagline text-tagline text-ink"></h2>
-                <span class="font-fine text-fine-print text-ink-muted-80">Just now · 0 receipts</span>
-              </div>
-              <span class="inline-flex items-center gap-xs bg-canvas-parchment text-success border border-hairline rounded-pill px-sm py-xxs shrink-0">
-                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check_circle</span>
-                <span class="font-fine text-fine-print">New</span>
-              </span>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="flex -space-x-2">
-                <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-canvas inline-flex items-center justify-center font-fine text-fine-print">A</span>
-              </div>
-              <span class="font-fine text-fine-print text-ink-muted-80">${memberCount} ${memberCount === 1 ? 'member' : 'members'}</span>
-            </div>
-          </div>
-          <div class="pt-md border-t border-divider-soft flex items-center justify-between">
-            <div>
-              <p class="font-fine text-fine-print text-ink-muted-80">Total spend</p>
-              <p class="font-body text-body-strong text-ink tabular-nums">₹0</p>
-            </div>
-            <div class="text-right">
-              <p class="font-fine text-fine-print text-ink-muted-80">Your balance</p>
-              <p class="font-body text-body-strong text-ink tabular-nums">₹0</p>
-            </div>
-          </div>
-        `;
-        card.querySelector('h2').textContent = title;
-        groupsGrid.prepend(card);
-        closeModal();
-      });
-    })();
-  </script>
+  <script src="/dashboard.js" defer></script>
 
 
 </body></html>
