@@ -7,9 +7,11 @@ from fastapi.middleware.cors import CORSMiddleware
 load_dotenv()  # must run before settlements reads its environment variables
 
 from settlements import router as settlements_router  # noqa: E402
+from receipts import router as receipts_router  # noqa: E402
 
 app = FastAPI(title="SplitSure API")
 app.include_router(settlements_router)
+app.include_router(receipts_router)
 
 
 # Which websites may call this API from a browser.

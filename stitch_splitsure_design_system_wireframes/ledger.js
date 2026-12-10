@@ -132,8 +132,14 @@ function expenseRow(e) {
   const row = el("article", "p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-pearl transition-colors duration-state-change");
 
   const left = el("div", "flex items-start gap-md");
-  const iconWrap = el("span", "w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-primary inline-flex items-center justify-center shrink-0");
+  const iconWrap = el(e.receipt_url ? "button" : "span", "w-11 h-11 rounded-full bg-canvas-parchment border border-hairline text-primary inline-flex items-center justify-center shrink-0");
   iconWrap.append(icon(e.receipt_url ? "receipt_long" : "payments"));
+  if (e.receipt_url) {
+    iconWrap.type = "button";
+    iconWrap.title = "View receipt photo";
+    iconWrap.classList.add("hover:border-primary");
+    iconWrap.addEventListener("click", () => openReceipt(e.receipt_url));
+  }
   const text = el("div", "flex flex-col gap-xxs");
   const titleRow = el("div", "flex flex-wrap items-center gap-xs");
   titleRow.append(el("span", "font-body text-body-strong text-ink", e.description));
@@ -385,6 +391,15 @@ function buildExpenseModal() {
       form.description.focus();
     },
   };
+}
+
+// Receipts are private: get a link that works for 60 seconds
+async function openReceipt(path) {
+  const tab = window.open("", "_blank"); // open now, so the popup blocker allows it
+  const { data, error } = await sb.storage.from("receipts").createSignedUrl(path, 60);
+  if (error) { tab?.close(); alert("Could not open receipt: " + error.message); return; }
+  if (tab) tab.location.href = data.signedUrl;
+  else window.location.href = data.signedUrl;
 }
 
 async function deleteExpense(e) {

@@ -141,330 +141,97 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg pt-xl pb-section flex flex-col gap-lg">
-
-      <!-- Unified Top Header Card -->
+      <!-- Header -->
       <section class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
         <div class="flex flex-col gap-xs">
-          <a href="/3._group_ledger/code.html" class="inline-flex items-center gap-xxs text-primary font-caption text-caption-strong hover:underline w-fit">
+          <a data-group-link href="/3._group_ledger/code.html" class="inline-flex items-center gap-xxs text-primary font-caption text-caption-strong hover:underline w-fit">
             <span class="material-symbols-outlined text-caption" aria-hidden="true">arrow_back</span>
-            <span>Back to Goa Trip</span>
+            <span id="back-label">Back to group</span>
           </a>
           <div class="flex flex-wrap items-center gap-md">
-            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-ink">Add Receipt</h1>
-            <span class="inline-flex items-center gap-xs bg-success-bg text-success rounded-pill px-md py-xxs font-caption text-caption-strong">
-              <span class="material-symbols-outlined text-caption" aria-hidden="true">check_circle</span>
-              <span>Bill verified</span>
-            </span>
+            <h1 class="font-display text-display-lg text-ink">Add Receipt</h1>
+            <span id="scan-status" class="hidden inline-flex items-center gap-xs rounded-pill px-md py-xxs font-caption text-caption-strong"></span>
           </div>
         </div>
-
-        <div class="flex flex-wrap items-center gap-sm">
-          <label class="h-10 inline-flex items-center justify-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:border-primary transition-colors duration-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-caption" aria-hidden="true">upload_file</span>
-            <span>Replace File</span>
-            <input id="receipt-file-input" type="file" accept="image/*,.pdf" class="sr-only">
-          </label>
-          <a href="/3._group_ledger/code.html" class="h-10 inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
-            <span>Save &amp; Split</span>
-          </a>
-        </div>
+        <label class="h-10 inline-flex items-center justify-center gap-xs bg-canvas-parchment text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:border-primary cursor-pointer">
+          <span class="material-symbols-outlined text-caption" aria-hidden="true">upload_file</span>
+          <span id="file-button-label">Choose Photo</span>
+          <input id="receipt-file-input" type="file" accept="image/*" class="sr-only">
+        </label>
       </section>
 
-      <!-- 2-Column Split Studio -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
 
-        <!-- Left Column: Visual Receipt Preview & Checks -->
+        <!-- Left: photo and what the AI read -->
         <aside class="lg:col-span-5 flex flex-col gap-lg">
-
-          <!-- Visual Receipt Preview Card -->
           <section class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
             <div class="flex items-center justify-between gap-sm">
-              <div class="flex items-center gap-xs">
-                <span class="w-8 h-8 rounded-full bg-canvas-parchment border border-hairline text-primary inline-flex items-center justify-center">
-                  <span class="material-symbols-outlined text-caption" aria-hidden="true">receipt_long</span>
-                </span>
-                <div class="flex flex-col">
-                  <h2 data-design-text-token="body-strong" class="font-body text-body-strong text-ink">Receipt Preview</h2>
-                  <span id="receipt-file-meta" data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">fishermans_wharf_bill.jpg · 3.2s</span>
-                </div>
-              </div>
-              <span data-design-text-token="fine-print" class="font-fine text-fine-print text-primary bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs">Auto-scanned</span>
+              <h2 class="font-body text-body-strong text-ink">Receipt Photo</h2>
+              <span id="receipt-file-meta" class="font-fine text-fine-print text-ink-muted-80 truncate max-w-[60%]"></span>
             </div>
-
-            <!-- Simulated Crisp Receipt Paper -->
-            <div class="bg-canvas-parchment border border-hairline rounded-md p-lg flex flex-col gap-md">
-              <div class="flex items-start justify-between gap-sm border-b border-dashed border-hairline pb-md">
-                <div class="flex flex-col gap-xxs">
-                  <span data-design-text-token="body-strong" class="font-body text-body-strong text-ink">Fisherman&#39;s Wharf</span>
-                  <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Cavelossim, Goa · Nov 18, 2026</span>
-                </div>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80 tabular-nums">#FW-4092</span>
-              </div>
-
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between gap-sm">
-                  <span data-design-text-token="caption" class="font-caption text-caption text-ink">2× Goan Veg Thali</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink tabular-nums">₹900</span>
-                </div>
-                <div class="flex items-center justify-between gap-sm">
-                  <span data-design-text-token="caption" class="font-caption text-caption text-ink">1× Seafood Platter</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink tabular-nums">₹1,100</span>
-                </div>
-                <div class="flex items-center justify-between gap-sm">
-                  <span data-design-text-token="caption" class="font-caption text-caption text-ink">Beverages &amp; Lime Soda</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink tabular-nums">₹286</span>
-                </div>
-                <div class="flex items-center justify-between gap-sm pt-xs border-t border-dashed border-hairline">
-                  <span data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">GST (5%) + Service</span>
-                  <span data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80 tabular-nums">₹114</span>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between gap-sm pt-sm border-t border-hairline">
-                <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Total Paid</span>
-                <span data-design-text-token="tagline" class="font-tagline text-tagline text-ink tabular-nums">₹2,400</span>
-              </div>
-            </div>
+            <label id="drop-zone" for="receipt-file-input" class="min-h-[280px] bg-canvas-parchment border-2 border-dashed border-hairline rounded-md flex flex-col items-center justify-center gap-sm p-lg text-center cursor-pointer hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[40px] text-primary" aria-hidden="true">receipt_long</span>
+              <span class="font-body text-body-strong text-ink">Click or drop a bill photo here</span>
+              <span class="font-fine text-fine-print text-ink-muted-80">JPG, PNG or WebP · AI reads the shop, date and total</span>
+            </label>
+            <img id="receipt-img" alt="Receipt photo" class="hidden w-full max-h-[480px] object-contain rounded-md border border-hairline bg-canvas-parchment">
           </section>
 
-          <!-- Verification Checks Card -->
-          <section class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
+          <section id="ai-card" class="hidden bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-md">
             <div class="flex items-center justify-between gap-sm">
-              <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Verification Checks</h2>
-              <span data-design-text-token="fine-print" class="font-fine text-fine-print text-success bg-success-bg rounded-pill px-sm py-xxs">All passed</span>
+              <h2 class="font-tagline text-tagline text-ink">AI Check</h2>
+              <span class="font-fine text-fine-print text-ink-muted-80">Gemini</span>
             </div>
-
-            <div class="flex flex-col gap-sm">
-              <div class="flex items-center justify-between p-sm bg-canvas-parchment border border-hairline rounded-md">
-                <div class="flex items-center gap-xs">
-                  <span class="material-symbols-outlined text-body text-success" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Total Matches</span>
-                </div>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-success tabular-nums">Items + tax = ₹2,400</span>
-              </div>
-
-              <div class="flex items-center justify-between p-sm bg-canvas-parchment border border-hairline rounded-md">
-                <div class="flex items-center gap-xs">
-                  <span class="material-symbols-outlined text-body text-success" aria-hidden="true">verified</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">No Duplicate</span>
-                </div>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-success">New receipt</span>
-              </div>
-
-              <div class="flex items-center justify-between p-sm bg-canvas-parchment border border-hairline rounded-md">
-                <div class="flex items-center gap-xs">
-                  <span class="material-symbols-outlined text-body text-primary" aria-hidden="true">info</span>
-                  <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Tip Line</span>
-                </div>
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80 tabular-nums">₹0.00</span>
-              </div>
-            </div>
+            <div id="ai-check" class="rounded-md p-md font-caption text-caption"></div>
+            <ul id="ai-items" class="flex flex-col divide-y divide-divider-soft"></ul>
+            <p id="ai-notes" class="font-fine text-fine-print text-ink-muted-80"></p>
           </section>
-
         </aside>
 
-        <!-- Right Column: Interactive Split Studio -->
+        <!-- Right: the expense to save -->
         <section class="lg:col-span-7">
-          <form action="/3._group_ledger/code.html" class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-lg">
-
-            <div class="flex flex-wrap items-center justify-between gap-md border-b border-divider-soft pb-md">
-              <div class="flex flex-col gap-xxs">
-                <h2 data-design-text-token="tagline" class="font-tagline text-tagline text-ink">Bill Details &amp; Split</h2>
-                <p data-design-text-token="caption" class="font-caption text-caption text-ink-muted-80">Choose how to divide this bill across the group.</p>
-              </div>
-              <div class="flex flex-col items-end">
-                <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Total Amount</span>
-                <span data-design-text-token="display-lg" class="font-display text-display-lg text-ink tabular-nums">₹2,400</span>
-              </div>
+          <form id="receipt-form" class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-lg">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-tagline text-tagline text-ink">Bill Details &amp; Split</h2>
+              <span class="font-fine text-fine-print text-ink-muted-80">Check what the AI filled in</span>
             </div>
 
-            <!-- Merchant & Paid By -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-caption text-caption-strong text-ink">What was it for?</span>
+              <input name="description" type="text" required maxlength="200" placeholder="e.g. Dinner at Thalassa" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
+            </label>
+            <div class="grid grid-cols-2 gap-sm">
               <label class="flex flex-col gap-xs">
-                <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Merchant</span>
-                <input type="text" value="Fisherman&#39;s Wharf, Goa" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
+                <span class="font-caption text-caption-strong text-ink">Amount (₹)</span>
+                <input name="amount" type="number" required min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus tabular-nums">
               </label>
               <label class="flex flex-col gap-xs">
-                <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Paid By</span>
-                <select id="paid-by-select" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
-                  <option value="Asha" selected>Asha (You)</option>
-                  <option value="Bharat">Bharat</option>
-                  <option value="Chirag">Chirag</option>
-                  <option value="Divya">Divya</option>
-                </select>
+                <span class="font-caption text-caption-strong text-ink">Date</span>
+                <input name="spent_on" type="date" required class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus">
               </label>
             </div>
+            <label class="flex flex-col gap-xs">
+              <span class="font-caption text-caption-strong text-ink">Paid by</span>
+              <select name="paid_by" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus"></select>
+            </label>
+            <fieldset class="flex flex-col gap-xs">
+              <legend class="font-caption text-caption-strong text-ink pb-xs">Split equally between</legend>
+              <div id="split-list" class="flex flex-col gap-xs"></div>
+              <p id="split-preview" class="font-fine text-fine-print text-ink-muted-80"></p>
+            </fieldset>
 
-            <!-- Interactive Split Mode Segmented Control -->
-            <div class="flex flex-col gap-md">
-              <div class="flex flex-wrap items-center justify-between gap-sm">
-                <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Split Mode</span>
-                <span id="split-mode-summary" data-design-text-token="fine-print" class="font-fine text-fine-print text-primary">4 members · ₹600 each</span>
-              </div>
-
-              <div role="tablist" aria-label="Split mode" class="grid grid-cols-4 gap-xxs bg-canvas-parchment p-xxs rounded-pill border border-hairline">
-                <button type="button" role="tab" aria-selected="true" data-mode="equal" class="split-mode-btn h-9 rounded-pill bg-primary text-on-primary font-caption text-caption-strong transition-colors duration-state-change">Equal</button>
-                <button type="button" role="tab" aria-selected="false" data-mode="exact" class="split-mode-btn h-9 rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption transition-colors duration-state-change">Exact</button>
-                <button type="button" role="tab" aria-selected="false" data-mode="percent" class="split-mode-btn h-9 rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption transition-colors duration-state-change">Percent</button>
-                <button type="button" role="tab" aria-selected="false" data-mode="shares" class="split-mode-btn h-9 rounded-pill text-ink-muted-80 hover:text-ink font-caption text-caption transition-colors duration-state-change">Shares</button>
-              </div>
+            <div class="flex flex-wrap items-center justify-end gap-sm pt-md border-t border-divider-soft">
+              <a data-group-link href="/3._group_ledger/code.html" class="h-10 inline-flex items-center px-lg rounded-pill bg-canvas-parchment text-ink border border-hairline font-caption text-caption-strong hover:border-primary">Cancel</a>
+              <button id="save-btn" type="submit" class="h-10 px-lg rounded-pill bg-primary text-on-primary font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95 disabled:opacity-50">Save &amp; Split</button>
             </div>
-
-            <!-- Live Per-Member Split Breakdown -->
-            <div class="flex flex-col gap-sm">
-              <div class="flex items-center justify-between gap-sm">
-                <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Split Breakdown</span>
-                <span id="payer-note" data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Asha paid ₹2,400</span>
-              </div>
-
-              <div class="divide-y divide-divider-soft border border-hairline rounded-lg overflow-hidden">
-                <!-- Asha -->
-                <div class="p-md flex items-center justify-between gap-md bg-canvas">
-                  <div class="flex items-center gap-sm">
-                    <span class="w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-fine text-fine-print shrink-0">A</span>
-                    <div class="flex flex-col">
-                      <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Asha (You)</span>
-                      <span class="member-split-sub font-fine text-fine-print text-ink-muted-80" data-equal="25% · Equal share" data-exact="Custom amount" data-percent="25% of ₹2,400" data-shares="1× share">25% · Equal share</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-sm">
-                    <span class="member-split-badge bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs font-fine text-fine-print text-ink-muted-80 tabular-nums" data-equal="1/4" data-exact="₹600" data-percent="25%" data-shares="1×">1/4</span>
-                    <span class="member-split-amount font-body text-body-strong text-ink tabular-nums">₹600</span>
-                  </div>
-                </div>
-
-                <!-- Bharat -->
-                <div class="p-md flex items-center justify-between gap-md bg-canvas">
-                  <div class="flex items-center gap-sm">
-                    <span class="w-8 h-8 rounded-full bg-success-bg text-success inline-flex items-center justify-center font-fine text-fine-print shrink-0">B</span>
-                    <div class="flex flex-col">
-                      <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Bharat</span>
-                      <span class="member-split-sub font-fine text-fine-print text-ink-muted-80" data-equal="25% · Equal share" data-exact="Custom amount" data-percent="25% of ₹2,400" data-shares="1× share">25% · Equal share</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-sm">
-                    <span class="member-split-badge bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs font-fine text-fine-print text-ink-muted-80 tabular-nums" data-equal="1/4" data-exact="₹600" data-percent="25%" data-shares="1×">1/4</span>
-                    <span class="member-split-amount font-body text-body-strong text-ink tabular-nums">₹600</span>
-                  </div>
-                </div>
-
-                <!-- Chirag -->
-                <div class="p-md flex items-center justify-between gap-md bg-canvas">
-                  <div class="flex items-center gap-sm">
-                    <span class="w-8 h-8 rounded-full bg-canvas-parchment text-ink border border-hairline inline-flex items-center justify-center font-fine text-fine-print shrink-0">C</span>
-                    <div class="flex flex-col">
-                      <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Chirag</span>
-                      <span class="member-split-sub font-fine text-fine-print text-ink-muted-80" data-equal="25% · Equal share" data-exact="Custom amount" data-percent="25% of ₹2,400" data-shares="1× share">25% · Equal share</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-sm">
-                    <span class="member-split-badge bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs font-fine text-fine-print text-ink-muted-80 tabular-nums" data-equal="1/4" data-exact="₹600" data-percent="25%" data-shares="1×">1/4</span>
-                    <span class="member-split-amount font-body text-body-strong text-ink tabular-nums">₹600</span>
-                  </div>
-                </div>
-
-                <!-- Divya -->
-                <div class="p-md flex items-center justify-between gap-md bg-canvas">
-                  <div class="flex items-center gap-sm">
-                    <span class="w-8 h-8 rounded-full bg-surface-pearl text-ink-muted-80 border border-hairline inline-flex items-center justify-center font-fine text-fine-print shrink-0">D</span>
-                    <div class="flex flex-col">
-                      <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Divya</span>
-                      <span class="member-split-sub font-fine text-fine-print text-ink-muted-80" data-equal="25% · Equal share" data-exact="Custom amount" data-percent="25% of ₹2,400" data-shares="1× share">25% · Equal share</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-sm">
-                    <span class="member-split-badge bg-canvas-parchment border border-hairline rounded-pill px-sm py-xxs font-fine text-fine-print text-ink-muted-80 tabular-nums" data-equal="1/4" data-exact="₹600" data-percent="25%" data-shares="1×">1/4</span>
-                    <span class="member-split-amount font-body text-body-strong text-ink tabular-nums">₹600</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Footer Actions -->
-            <div class="pt-md border-t border-divider-soft flex items-center justify-between gap-sm">
-              <span data-design-text-token="caption" class="font-caption text-caption text-success tabular-nums">Split total: ₹2,400 / ₹2,400</span>
-              <div class="flex items-center gap-sm">
-                <a href="/3._group_ledger/code.html" data-component-id="button-secondary-pill" data-component-type="button" data-component-variant="secondary" class="h-10 inline-flex items-center justify-center bg-canvas-parchment text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:border-primary">
-                  Cancel
-                </a>
-                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="h-10 inline-flex items-center justify-center bg-primary text-on-primary rounded-pill px-lg font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">
-                  Save &amp; Split
-                </button>
-              </div>
-            </div>
-
           </form>
         </section>
-
       </div>
-
     </main>
 
   </div>
 
-  <script>
-    (function () {
-      const modeBtns = document.querySelectorAll('.split-mode-btn');
-      const modeSummary = document.getElementById('split-mode-summary');
-      const subs = document.querySelectorAll('.member-split-sub');
-      const badges = document.querySelectorAll('.member-split-badge');
-      const paidBySelect = document.getElementById('paid-by-select');
-      const payerNote = document.getElementById('payer-note');
-      const fileInput = document.getElementById('receipt-file-input');
-      const fileMeta = document.getElementById('receipt-file-meta');
-
-      const summaryMap = {
-        equal: '4 members · ₹600 each',
-        exact: 'Exact amounts · ₹2,400 total',
-        percent: '4 members · 25% each',
-        shares: '4 equal shares · 1× each'
-      };
-
-      modeBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const mode = btn.getAttribute('data-mode');
-          modeBtns.forEach(function (b) {
-            const active = b === btn;
-            b.setAttribute('aria-selected', active ? 'true' : 'false');
-            if (active) {
-              b.classList.remove('text-ink-muted-80', 'hover:text-ink', 'text-caption');
-              b.classList.add('bg-primary', 'text-on-primary', 'text-caption-strong');
-            } else {
-              b.classList.remove('bg-primary', 'text-on-primary', 'text-caption-strong');
-              b.classList.add('text-ink-muted-80', 'hover:text-ink', 'text-caption');
-            }
-          });
-
-          if (modeSummary && summaryMap[mode]) {
-            modeSummary.textContent = summaryMap[mode];
-          }
-
-          subs.forEach(function (el) {
-            el.textContent = el.getAttribute('data-' + mode) || '';
-          });
-
-          badges.forEach(function (el) {
-            el.textContent = el.getAttribute('data-' + mode) || '';
-          });
-        });
-      });
-
-      if (paidBySelect && payerNote) {
-        paidBySelect.addEventListener('change', function () {
-          payerNote.textContent = paidBySelect.value + ' paid ₹2,400';
-        });
-      }
-
-      if (fileInput && fileMeta) {
-        fileInput.addEventListener('change', function () {
-          const file = fileInput.files && fileInput.files[0];
-          if (file) {
-            fileMeta.textContent = file.name + ' · Just uploaded';
-          }
-        });
-      }
-    })();
-  </script>
+  <script src="/upload.js" defer></script>
 
 
 </body></html>
