@@ -17,7 +17,7 @@ window.sessionReady = sb.auth.getSession().then(({ data }) => {
   // Header avatar next to "Log out": show the user's first initial
   const user = data.session.user;
   const initial = ((user.user_metadata?.full_name || user.email || "?").trim()[0] || "?").toUpperCase();
-  const setAvatar = () => document.querySelectorAll('a[href^="/1._login"] > span.rounded-full')
+  const setAvatar = () => document.querySelectorAll('a[href^="/1._login"] > span.rounded-full, a[href^="/6._account"] > span.rounded-full')
     .forEach((s) => { s.textContent = initial; });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setAvatar);
   else setAvatar();
