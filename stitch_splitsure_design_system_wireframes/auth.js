@@ -71,3 +71,27 @@ if (signinForm) {
     window.location.href = "/2._groups_dashboard/code.html";
   });
 }
+
+// 4. "Forgot?" sends a reset link to the email typed in the sign-in form
+document.getElementById("forgot-link")?.addEventListener("click", async (event) => {
+  event.preventDefault();
+  const typed = document.getElementById("signin-email").value.trim();
+  const email = (prompt("Enter your account email to get a password reset link:", typed) || "").trim();
+  if (!email) return;
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + "/1._login/code.html",
+  });
+  alert(error ? "Could not send reset email: " + error.message
+              : "If that email has an account, a reset link is on its way. Open it on this device.");
+});
+
+// 5. Coming back from the reset email: ask for the new password
+sb.auth.onAuthStateChange(async (event) => {
+  if (event !== "PASSWORD_RECOVERY") return;
+  const password = prompt("Choose a new password (at least 6 characters):");
+  if (!password) return;
+  const { error } = await sb.auth.updateUser({ password });
+  if (error) { alert("Could not change password: " + error.message); return; }
+  alert("Password changed. You're signed in.");
+  window.location.href = "/2._groups_dashboard/code.html";
+});

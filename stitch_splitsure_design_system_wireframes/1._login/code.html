@@ -169,19 +169,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Create Account
             </button>
           </form>
-
-          <div class="relative flex items-center">
-            <div class="flex-1 border-t border-hairline"></div>
-            <span data-design-text-token="fine-print" class="px-sm font-fine text-fine-print text-ink-muted-80">or</span>
-            <div class="flex-1 border-t border-hairline"></div>
-          </div>
-
-          <button data-component-id="button-outline" data-component-type="button" data-component-variant="outline" type="button" onclick="window.location.href=&#39;/2._groups_dashboard/code.html&#39;" class="h-11 w-full inline-flex items-center justify-center gap-xs bg-canvas text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:bg-canvas-parchment transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"></path>
-            </svg>
-            Continue with Google
-          </button>
         </div>
 
         <!-- Sign In Panel -->
@@ -202,7 +189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xxs">
               <div class="flex items-center justify-between px-xs">
                 <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Password</span>
-                <a href="#forgot" data-design-text-token="fine-print" class="font-fine text-fine-print text-primary hover:underline">Forgot?</a>
+                <a href="#forgot" id="forgot-link" data-design-text-token="fine-print" class="font-fine text-fine-print text-primary hover:underline">Forgot?</a>
               </div>
               <div class="relative flex items-center">
                 <input id="password-input" type="password" placeholder="Enter your password" autocomplete="current-password" class="h-11 w-full bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg pr-xxl placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus" required>
@@ -216,84 +203,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Sign In
             </button>
           </form>
-
-          <div class="relative flex items-center">
-            <div class="flex-1 border-t border-hairline"></div>
-            <span data-design-text-token="fine-print" class="px-sm font-fine text-fine-print text-ink-muted-80">or</span>
-            <div class="flex-1 border-t border-hairline"></div>
-          </div>
-
-          <button data-component-id="button-outline" data-component-type="button" data-component-variant="outline" type="button" onclick="window.location.href=&#39;/2._groups_dashboard/code.html&#39;" class="h-11 w-full inline-flex items-center justify-center gap-xs bg-canvas text-ink border border-hairline rounded-pill px-lg font-caption text-caption-strong hover:bg-canvas-parchment transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"></path>
-            </svg>
-            Continue with Google
-          </button>
-        </div>
-
-        <!-- shadcn/ui QrCodeFrame + QrCodePattern -->
-        <div class="pt-md border-t border-divider-soft">
-          <button type="button" onclick="window.location.href=&#39;/2._groups_dashboard/code.html&#39;" class="w-full flex items-center gap-md bg-canvas-parchment border border-hairline rounded-lg p-sm text-left hover:bg-divider-soft transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
-            <div class="relative w-16 h-16 shrink-0 bg-canvas border border-hairline rounded-md p-xs flex items-center justify-center">
-              <svg viewBox="0 0 29 29" class="w-full h-full text-ink" shape-rendering="crispEdges" aria-hidden="true">
-                <!-- Top-left finder -->
-                <rect x="0" y="0" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
-                <rect x="2" y="2" width="3" height="3" rx="0.6" fill="currentColor"></rect>
-                <!-- Top-right finder -->
-                <rect x="22" y="0" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
-                <rect x="24" y="2" width="3" height="3" rx="0.6" fill="currentColor"></rect>
-                <!-- Bottom-left finder -->
-                <rect x="0" y="22" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
-                <rect x="2" y="24" width="3" height="3" rx="0.6" fill="currentColor"></rect>
-                <!-- Data modules -->
-                <rect x="9" y="1" width="2" height="2" fill="currentColor"></rect>
-                <rect x="13" y="1" width="2" height="2" fill="currentColor"></rect>
-                <rect x="17" y="1" width="2" height="2" fill="currentColor"></rect>
-                <rect x="9" y="5" width="2" height="2" fill="currentColor"></rect>
-                <rect x="15" y="5" width="4" height="2" fill="currentColor"></rect>
-                <rect x="1" y="9" width="2" height="2" fill="currentColor"></rect>
-                <rect x="5" y="9" width="2" height="4" fill="currentColor"></rect>
-                <rect x="9" y="9" width="3" height="2" fill="currentColor"></rect>
-                <rect x="17" y="9" width="3" height="2" fill="currentColor"></rect>
-                <rect x="23" y="9" width="2" height="2" fill="currentColor"></rect>
-                <rect x="27" y="9" width="2" height="4" fill="currentColor"></rect>
-                <rect x="1" y="13" width="2" height="4" fill="currentColor"></rect>
-                <rect x="9" y="13" width="2" height="3" fill="currentColor"></rect>
-                <rect x="19" y="13" width="2" height="2" fill="currentColor"></rect>
-                <rect x="23" y="13" width="2" height="4" fill="currentColor"></rect>
-                <rect x="5" y="17" width="2" height="2" fill="currentColor"></rect>
-                <rect x="9" y="17" width="4" height="2" fill="currentColor"></rect>
-                <rect x="15" y="17" width="2" height="2" fill="currentColor"></rect>
-                <rect x="27" y="17" width="2" height="2" fill="currentColor"></rect>
-                <rect x="9" y="21" width="2" height="2" fill="currentColor"></rect>
-                <rect x="13" y="21" width="3" height="2" fill="currentColor"></rect>
-                <rect x="19" y="21" width="2" height="2" fill="currentColor"></rect>
-                <rect x="23" y="21" width="4" height="2" fill="currentColor"></rect>
-                <rect x="9" y="25" width="4" height="2" fill="currentColor"></rect>
-                <rect x="15" y="25" width="2" height="4" fill="currentColor"></rect>
-                <rect x="19" y="25" width="3" height="2" fill="currentColor"></rect>
-                <rect x="25" y="25" width="4" height="4" fill="currentColor"></rect>
-              </svg>
-              <span class="absolute w-4 h-4 rounded-pill bg-primary text-on-primary inline-flex items-center justify-center border border-canvas">
-                <span class="material-symbols-outlined text-[10px] text-on-primary" aria-hidden="true">receipt_long</span>
-              </span>
-            </div>
-
-            <div class="flex-1 flex flex-col gap-xxs">
-              <span data-design-text-token="caption-strong" class="font-caption text-caption-strong text-ink">Join group with barcode</span>
-              <span data-design-text-token="fine-print" class="font-fine text-fine-print text-ink-muted-80">Scan with your phone camera</span>
-            </div>
-
-            <span class="material-symbols-outlined text-body text-ink-muted-80" aria-hidden="true">qr_code_scanner</span>
-          </button>
         </div>
       </div>
     </main>
 
     <footer class="w-full max-w-[1120px] mx-auto flex items-center justify-center gap-md text-ink-muted-80">
       <span data-design-text-token="fine-print" class="font-fine text-fine-print">© 2026 SplitSure</span>
-      <a href="#terms" data-design-text-token="fine-print" class="font-fine text-fine-print hover:text-ink">Terms</a>
-      <a href="#privacy" data-design-text-token="fine-print" class="font-fine text-fine-print hover:text-ink">Privacy</a>
     </footer>
 
   </div>
@@ -324,12 +239,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         panelSignup.classList.add('hidden');
         panelSignup.classList.remove('flex');
       }
-    }
-
-    function toggleBarcodePanel() {
-      const panel = document.getElementById('barcode-panel');
-      panel.classList.toggle('hidden');
-      panel.classList.toggle('flex');
     }
   </script>
 

@@ -171,7 +171,7 @@ function renderSummary() {
   const nonZero = groups.filter((g) => g.balance !== 0).length;
   document.getElementById("balance-label").textContent = total < 0 ? "Total you owe" : "Total owed to you";
   document.getElementById("balance-total").textContent = signed(total);
-  document.getElementById("balance-groups").textContent = `Across ${nonZero} ${nonZero === 1 ? "group" : "groups"}`;
+  document.getElementById("balance-groups").textContent = nonZero === 0 ? "All settled up" : `Across ${nonZero} ${nonZero === 1 ? "group" : "groups"}`;
 }
 
 function renderActivity() {

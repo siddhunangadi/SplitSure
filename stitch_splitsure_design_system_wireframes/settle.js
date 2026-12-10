@@ -287,7 +287,7 @@ async function refresh() {
 
 (async () => {
   if (!groupId) {
-    window.location.replace("/2._groups_dashboard/code.html");
+    window.chooseGroup("Settle up in which group?");
     return;
   }
   me = await window.sessionReady;

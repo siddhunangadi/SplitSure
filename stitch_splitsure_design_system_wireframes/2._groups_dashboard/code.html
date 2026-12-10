@@ -209,9 +209,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Bottom-Right Floating New Group Button -->
-  <button id="open-new-group-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="fixed bottom-24 md:bottom-lg right-lg z-40 h-14 inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-pill px-xl font-body text-body-strong transition-transform duration-state-change ease-state-change active:scale-95">
+  <button id="open-new-group-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" aria-label="New Group" class="fixed bottom-24 md:bottom-lg right-lg z-40 h-14 w-14 sm:w-auto inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-pill sm:px-xl shadow-lg font-body text-body-strong transition-transform duration-state-change ease-state-change active:scale-95">
     <span class="material-symbols-outlined text-tagline text-on-primary" aria-hidden="true">add</span>
-    <span>New Group</span>
+    <span class="hidden sm:inline">New Group</span>
   </button>
 
   <!-- New Group Popup Modal -->

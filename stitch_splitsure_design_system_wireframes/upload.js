@@ -223,7 +223,7 @@ async function save(e) {
 
 (async () => {
   if (!groupId) {
-    window.location.replace("/2._groups_dashboard/code.html");
+    window.chooseGroup("Add an expense to which group?");
     return;
   }
   me = await window.sessionReady;

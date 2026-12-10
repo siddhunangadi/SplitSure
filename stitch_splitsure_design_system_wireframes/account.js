@@ -61,7 +61,7 @@ function renderGroups(groups) {
     const left = el("div", "flex flex-col min-w-0");
     left.append(
       el("span", "font-body text-body-strong text-ink truncate", g.name),
-      el("span", "font-fine text-fine-print text-ink-muted-80", `${g.group_members.length} members`),
+      el("span", "font-fine text-fine-print text-ink-muted-80", `${g.group_members.length} ${g.group_members.length === 1 ? "member" : "members"}`),
     );
     const status = net > 0 ? ["text-success", `Owed ${money(net)}`]
       : net < 0 ? ["text-error", `You owe ${money(-net)}`]
