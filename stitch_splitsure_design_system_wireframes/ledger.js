@@ -155,9 +155,11 @@ function expenseRow(e) {
 
   const n = e.expense_splits.length;
   const amounts = [...new Set(e.expense_splits.map((s) => Number(s.amount).toFixed(2)))];
-  const splitText = n === group.group_members.length
-    ? `Split equally (${n})`
-    : e.expense_splits.map((s) => displayName(s.user_id)).join(", ");
+  const splitText = amounts.length > 1
+    ? "Split by amount: " + e.expense_splits.map((s) => `${displayName(s.user_id)} ${money(Number(s.amount))}`).join(", ")
+    : n === group.group_members.length
+      ? `Split equally (${n})`
+      : "For " + e.expense_splits.map((s) => displayName(s.user_id)).join(", ");
   const eachText = amounts.length === 1 ? ` · ${money(Number(amounts[0]))} each` : "";
   const date = new Date(e.spent_on + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
   text.append(titleRow, el("p", "font-caption text-caption text-ink-muted-80", `${date} · Paid by ${displayName(e.paid_by)} · ${splitText}${eachText}`));
@@ -316,11 +318,7 @@ function buildExpenseModal() {
           <span class="font-caption text-caption-strong text-ink">Paid by</span>
           <select name="paid_by" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg focus:border-primary-focus focus:ring-1 focus:ring-primary-focus"></select>
         </label>
-        <fieldset class="flex flex-col gap-xs">
-          <legend class="font-caption text-caption-strong text-ink pb-xs">Split equally between</legend>
-          <div data-split-list class="flex flex-col gap-xs"></div>
-          <p data-split-preview class="font-fine text-fine-print text-ink-muted-80"></p>
-        </fieldset>
+        <fieldset data-split class="flex flex-col gap-xs"></fieldset>
         <div class="flex items-center justify-end gap-sm pt-xs">
           <button type="button" data-close class="h-10 px-lg rounded-pill bg-canvas-parchment text-ink border border-hairline font-caption text-caption-strong hover:border-primary">Cancel</button>
           <button type="submit" class="h-10 px-lg rounded-pill bg-primary text-on-primary font-caption text-caption-strong transition-transform duration-state-change ease-state-change active:scale-95">Add Expense</button>
@@ -334,30 +332,30 @@ function buildExpenseModal() {
   modal.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
 
-  const preview = () => {
-    const amount = Number(form.amount.value) || 0;
-    const n = form.querySelectorAll('input[name="split"]:checked').length;
-    modal.querySelector("[data-split-preview]").textContent = n && amount ? `${money(amount / n)} each for ${n} ${n === 1 ? "person" : "people"}` : "";
-  };
-  form.addEventListener("input", preview);
+  const splitEditor = window.makeSplitEditor(modal.querySelector("[data-split]"), {
+    getTotal: () => form.amount.value,
+    getPayer: () => form.paid_by.value,
+    money,
+  });
+  form.addEventListener("input", () => splitEditor.update());
+  form.paid_by.addEventListener("change", () => splitEditor.update());
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const split = [...form.querySelectorAll('input[name="split"]:checked')].map((c) => c.value);
-    if (split.length === 0) { alert("Tick at least one person to split with."); return; }
+    const split = splitEditor.read();
+    if (split.error) { alert(split.error); return; }
 
     const submit = form.querySelector('button[type="submit"]');
     submit.disabled = true;
     submit.textContent = "Saving...";
 
-    const { error } = await sb.rpc("add_expense", {
+    const { error } = await window.saveExpense({
       p_group_id: group.id,
       p_description: form.description.value.trim(),
       p_amount: Number(form.amount.value),
       p_paid_by: form.paid_by.value,
-      p_split_with: split,
       p_spent_on: form.spent_on.value,
-    });
+    }, split);
 
     submit.disabled = false;
     submit.textContent = "Add Expense";
@@ -375,18 +373,9 @@ function buildExpenseModal() {
         return o;
       }));
       form.paid_by.value = me.id;
-      modal.querySelector("[data-split-list]").replaceChildren(...group.group_members.map((m) => {
-        const label = el("label", "flex items-center gap-sm font-caption text-caption text-ink");
-        const box = el("input", "rounded border-hairline text-primary focus:ring-primary-focus");
-        box.type = "checkbox";
-        box.name = "split";
-        box.value = m.user_id;
-        box.checked = true;
-        label.append(box, document.createTextNode(m.user_id === me.id ? "You" : nameOf(m.profiles)));
-        return label;
-      }));
+      splitEditor.setMembers(group.group_members, (id) =>
+        id === me.id ? "You" : nameOf(group.group_members.find((m) => m.user_id === id)?.profiles));
       form.spent_on.value = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local date
-      preview();
       modal.classList.remove("hidden");
       form.description.focus();
     },

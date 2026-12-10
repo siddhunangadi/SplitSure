@@ -160,29 +160,24 @@ function fillPeople() {
     return o;
   }));
   form.paid_by.value = me.id;
-  document.getElementById("split-list").replaceChildren(...group.group_members.map((m) => {
-    const row = el("label", "flex items-center gap-sm font-caption text-caption text-ink");
-    const box = el("input", "rounded border-hairline text-primary focus:ring-primary-focus");
-    box.type = "checkbox";
-    box.name = "split";
-    box.value = m.user_id;
-    box.checked = true;
-    row.append(box, document.createTextNode(label(m)));
-    return row;
-  }));
+  splitEditor = window.makeSplitEditor(document.getElementById("split-box"), {
+    getTotal: () => form.amount.value,
+    getPayer: () => form.paid_by.value,
+    money,
+  });
+  splitEditor.setMembers(group.group_members, (id) => label(group.group_members.find((m) => m.user_id === id)));
+  form.paid_by.addEventListener("change", updatePreview);
 }
 
+let splitEditor = null;
 function updatePreview() {
-  const amount = Number(form.amount.value) || 0;
-  const n = form.querySelectorAll('input[name="split"]:checked').length;
-  document.getElementById("split-preview").textContent =
-    n && amount ? `${money(amount / n)} each for ${n} ${n === 1 ? "person" : "people"}` : "";
+  splitEditor?.update();
 }
 
 async function save(e) {
   e.preventDefault();
-  const split = [...form.querySelectorAll('input[name="split"]:checked')].map((c) => c.value);
-  if (split.length === 0) { alert("Tick at least one person to split with."); return; }
+  const split = splitEditor.read();
+  if (split.error) { alert(split.error); return; }
 
   const button = document.getElementById("save-btn");
   button.disabled = true;
@@ -198,15 +193,14 @@ async function save(e) {
     }
 
     // 2. Save the expense and its split
-    const { error } = await sb.rpc("add_expense", {
+    const { error } = await window.saveExpense({
       p_group_id: group.id,
       p_description: form.description.value.trim(),
       p_amount: Number(form.amount.value),
       p_paid_by: form.paid_by.value,
-      p_split_with: split,
       p_spent_on: form.spent_on.value,
       p_receipt_url: receiptPath,
-    });
+    }, split);
     if (error) throw new Error(error.message);
 
     window.location.href = "/3._group_ledger/code.html?group=" + encodeURIComponent(group.id);

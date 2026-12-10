@@ -214,11 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-caption text-caption-strong text-ink">Paid by</span>
               <select name="paid_by" class="w-full h-11 bg-canvas text-ink font-caption text-caption border border-hairline rounded-pill px-lg placeholder:text-ink-muted-48 focus:border-primary-focus focus:ring-1 focus:ring-primary-focus"></select>
             </label>
-            <fieldset class="flex flex-col gap-xs">
-              <legend class="font-caption text-caption-strong text-ink pb-xs">Split equally between</legend>
-              <div id="split-list" class="flex flex-col gap-xs"></div>
-              <p id="split-preview" class="font-fine text-fine-print text-ink-muted-80"></p>
-            </fieldset>
+            <fieldset id="split-box" class="flex flex-col gap-xs"></fieldset>
 
             <div class="flex flex-wrap items-center justify-end gap-sm pt-md border-t border-divider-soft">
               <a data-group-link href="/3._group_ledger/code.html" class="h-10 inline-flex items-center px-lg rounded-pill bg-canvas-parchment text-ink border border-hairline font-caption text-caption-strong hover:border-primary">Cancel</a>
@@ -231,6 +227,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <script src="/split.js" defer></script>
   <script src="/upload.js" defer></script>
 
 
