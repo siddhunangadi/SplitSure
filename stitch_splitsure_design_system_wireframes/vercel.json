@@ -1,5 +1,13 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/1._login/code.html" }
+  ],
+  "redirects": [
+    { "source": "/1._login_mobile/code.html", "destination": "/1._login/code.html", "permanent": false },
+    { "source": "/2._groups_dashboard_mobile/code.html", "destination": "/2._groups_dashboard/code.html", "permanent": false },
+    { "source": "/3._group_ledger_mobile/code.html", "destination": "/3._group_ledger/code.html", "permanent": false },
+    { "source": "/4._upload_ai_verify_mobile/code.html", "destination": "/4._upload_ai_verify/code.html", "permanent": false },
+    { "source": "/5._settlements_razorpay_mobile/code.html", "destination": "/5._settlements_razorpay/code.html", "permanent": false },
+    { "source": "/6._account_logout_mobile/code.html", "destination": "/6._account_logout/code.html", "permanent": false }
   ]
 }
