@@ -13,6 +13,15 @@ window.sessionReady = sb.auth.getSession().then(({ data }) => {
     return new Promise(() => {}); // never resolves: page code must not run
   }
   window.currentUser = data.session.user;
+
+  // Header avatar next to "Log out": show the user's first initial
+  const user = data.session.user;
+  const initial = ((user.user_metadata?.full_name || user.email || "?").trim()[0] || "?").toUpperCase();
+  const setAvatar = () => document.querySelectorAll('a[href^="/1._login"] > span.rounded-full')
+    .forEach((s) => { s.textContent = initial; });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setAvatar);
+  else setAvatar();
+
   document.documentElement.style.visibility = ""; // show the page
   return data.session.user;
 });
